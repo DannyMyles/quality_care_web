@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/*
+ * Quality Care visual identity.
+ * Colours come from the Quality Care logo (indigo wordmark, sky-blue mark),
+ * deepened for text and softened for surfaces.
+ */
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #12133d; /* headings, darkest text */
+  --color-night: #14154f; /* dark panels */
+  --color-indigo: #2e3094; /* primary brand */
+  --color-indigo-600: #25277d;
+  --color-sky: #00a3e0; /* brand accent */
+  --color-sky-600: #0088bd;
+  --color-mist: #f5f7fb; /* page background */
+  --color-ice: #e6f5fc; /* soft sky tint */
+  --color-lilac: #eceefa; /* soft indigo tint */
+  --color-slate: #4a5068; /* body text */
+  --color-muted: #6b7189;
+  --color-line: #e2e5f0;
+
+  --radius-panel: 2rem;
+  --radius-card: 1.5rem;
+
+  --shadow-soft: 0 1px 2px rgb(18 19 61 / 0.04), 0 12px 32px -12px rgb(18 19 61 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(18 19 61 / 0.05), 0 28px 56px -20px rgb(18 19 61 / 0.28);
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    /* 17px base: everything sized in rem (text, spacing, buttons) grows with it. */
+    font-size: 106.25%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-mist);
+    color: var(--color-slate);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    color: var(--color-ink);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-sky); color: white; }
+  :focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@keyframes qc-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) { padding-inline: 1.5rem; }
+  @media (width >= 64rem) { padding-inline: 2rem; }
+  @media (width >= 96rem) { padding-inline: 3rem; }
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-indigo);
+  &::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: var(--color-sky);
+  }
+}
+
+@utility display {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+/* Frosted panel for text over photographs: dark enough to stay readable on bright images. */
+@utility glass-dark {
+  background: rgb(18 19 61 / 0.5);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+}
+
+@utility glass {
+  background: rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+}
+
+/* Readable long-form text inside legal and FAQ pages. */
+@utility prose-qc {
+  line-height: 1.75;
+  & > * + * { margin-top: 1rem; }
+  & ul { list-style: disc; padding-left: 1.25rem; }
+  & ul > li + li { margin-top: 0.4rem; }
+  & li::marker { color: var(--color-sky); }
+  & a { color: var(--color-indigo); font-weight: 600; text-decoration: underline; text-decoration-color: rgb(0 163 224 / 0.4); text-underline-offset: 3px; }
+  & a:hover { text-decoration-color: var(--color-sky); }
+  & strong { color: var(--color-ink); }
+}

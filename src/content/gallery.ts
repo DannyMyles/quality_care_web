@@ -1,0 +1,21 @@
+/** Every genuine training photograph from quality-care.co.ke. */
+export const photos = [
+  { src: "/images/training-hands-on-equipment.jpg", alt: "Trainees working hands-on with resuscitation equipment and manikins", w: 2000, h: 1334 },
+  { src: "/images/cohort-outdoor.jpg", alt: "A full Quality Care class gathered outdoors", w: 2000, h: 1334 },
+  { src: "/images/training-cpr-practice.jpg", alt: "Participants practising chest compressions on CPR manikins", w: 2000, h: 1334 },
+  { src: "/images/training-airway-management.jpg", alt: "Trainees practising airway management with a bag-valve mask", w: 1280, h: 853 },
+  { src: "/images/cohort-clinicians.jpg", alt: "Participants in white coats after a course", w: 2000, h: 1334 },
+  { src: "/images/training-infant-cpr.jpg", alt: "A trainee practising infant resuscitation", w: 2000, h: 1334 },
+  { src: "/images/training-classroom-lecture.jpg", alt: "An instructor teaching a classroom session", w: 2000, h: 1334 },
+  { src: "/images/training-paediatric.jpg", alt: "Trainees practising on a paediatric manikin", w: 1280, h: 853 },
+  { src: "/images/cohort-halcyon-large.jpg", alt: "A large group of course participants", w: 2000, h: 1334 },
+  { src: "/images/training-defibrillation.jpg", alt: "Trainees working with a cardiac monitor and manikin", w: 1280, h: 720 },
+  { src: "/images/training-skills-assessment.jpg", alt: "An instructor working through equipment with a participant", w: 2000, h: 1334 },
+  { src: "/images/training-obstetric-team.jpg", alt: "Trainees working together on a scenario", w: 1280, h: 853 },
+  { src: "/images/cohort-halcyon-small.jpg", alt: "Course participants with the Quality Care banner", w: 2000, h: 1334 },
+  { src: "/images/training-aed-manikin.jpg", alt: "An AED trainer connected to a CPR manikin", w: 1920, h: 1280 },
+  { src: "/images/training-resuscitation-drill.jpg", alt: "A team running a resuscitation drill", w: 1280, h: 720 },
+  { src: "/images/cohort-group.jpg", alt: "A Quality Care class group photo", w: 1620, h: 992 },
+  { src: "/images/training-workplace-session.jpg", alt: "A workplace training session", w: 1024, h: 680 },
+  { src: "/images/ambulances.jpg", alt: "Ambulances lined up, ready to respond", w: 2000, h: 1334 },
+]
