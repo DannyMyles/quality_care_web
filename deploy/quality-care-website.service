@@ -1,0 +1,20 @@
+# systemd unit for the Quality Care website. Install:
+#   sudo cp deploy/quality-care-website.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now quality-care-website
+[Unit]
+Description=Quality Care website (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/srv/quality-care-website
+# Settings live in /srv/quality-care-website/.env (see .env.example), never in this file.
+EnvironmentFile=/srv/quality-care-website/.env
+Environment=NODE_ENV=production PORT=3260 HOSTNAME=127.0.0.1
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

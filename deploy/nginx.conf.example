@@ -1,0 +1,36 @@
+# nginx in front of the Quality Care website (Next.js on 127.0.0.1:3260).
+# Copy to /etc/nginx/sites-available/quality-care.co.ke, adjust paths, then:
+#   sudo ln -s /etc/nginx/sites-available/quality-care.co.ke /etc/nginx/sites-enabled/
+#   sudo certbot --nginx -d quality-care.co.ke -d www.quality-care.co.ke
+#   sudo nginx -t && sudo systemctl reload nginx
+
+server {
+    listen 80;
+    server_name quality-care.co.ke www.quality-care.co.ke;
+
+    # Images and scripts change name on every build, so they can be cached for a year.
+    location /_next/static/ {
+        alias /srv/quality-care-website/.next/static/;
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        access_log off;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:3260;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        # Required: the website passes the visitor's address on to the Quality Care system, whose
+        # limits on enrolments and enquiries are per visitor. Without it everyone shares one address.
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_read_timeout 30s;
+    }
+
+    client_max_body_size 1m;
+}
+
+# Send the old WordPress paths that no longer exist to their new homes.
+# (/, /about-us/, /services/ and /contact-us/ keep the same addresses.)
+# location = /sample-page/ { return 301 /; }

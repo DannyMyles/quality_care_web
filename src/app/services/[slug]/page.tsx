@@ -10,7 +10,7 @@ import { ServiceIcon } from "@/components/icons"
 import { ServiceTile } from "@/components/service-card"
 import { CtaBand } from "@/components/cta-band"
 import { UpcomingClasses } from "@/components/upcoming-classes"
-import { getCourses } from "@/lib/qc"
+import { getClasses, getCourses } from "@/lib/qc"
 import { dateRange, kes } from "@/lib/dates"
 import { certification, site } from "@/content/site"
 import { getService, groups, services, servicesIn } from "@/content/services"
@@ -46,6 +46,30 @@ export default async function ServicePage({ params }: Params) {
   // Live fee, CPD points and next date for courses that run on the Quality Care timetable.
   const live = s.code ? (await getCourses())?.find((c) => c.code === s.code) : undefined
   const book = s.code ? `/calendar/?course=${s.code}` : enquire
+  // Structured data so search engines can show the course, its fee and its upcoming dates.
+  const upcoming = s.code ? ((await getClasses(s.code)) ?? []).filter((c) => c.open).slice(0, 10) : []
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: s.title,
+    ...(s.short && s.short.length <= 5 ? { courseCode: s.short } : {}),
+    description: (s.body?.[0] ?? s.summary).slice(0, 300),
+    url: `${site.url}/services/${s.slug}/`,
+    provider: { "@type": "EducationalOrganization", name: site.legalName, sameAs: site.url },
+    ...(live ? { offers: { "@type": "Offer", category: "Paid", price: live.fee, priceCurrency: "KES" } } : {}),
+    ...(upcoming.length
+      ? {
+          hasCourseInstance: upcoming.map((c) => ({
+            "@type": "CourseInstance",
+            courseMode: "Onsite",
+            startDate: c.start_date,
+            endDate: c.end_date,
+            ...(c.venue ? { location: { "@type": "Place", name: c.venue, address: "Nairobi, Kenya" } } : {}),
+            offers: { "@type": "Offer", price: c.fee, priceCurrency: "KES", url: `${site.url}/enrol/${encodeURIComponent(c.id)}/` },
+          })),
+        }
+      : {}),
+  }
 
   return (
     <>
@@ -161,6 +185,7 @@ export default async function ServicePage({ params }: Params) {
       )}
 
       <CtaBand title={`Book ${s.short ?? s.title} training.`} course={s.slug} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   )
 }
