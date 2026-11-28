@@ -21,6 +21,9 @@ export const metadata: Metadata = {
 
 const valueIcons = [BadgeCheck, HandCoins, Repeat]
 
+// Rebuilt daily so the years-of-experience figure moves on each January.
+export const revalidate = 86400
+
 export default function AboutPage() {
   return (
     <>
@@ -51,7 +54,7 @@ export default function AboutPage() {
           <Reveal delay={0.1} className="lg:col-span-7">
             <p className="text-xl leading-relaxed text-ink">{intro}</p>
             <dl className="mt-10 grid grid-cols-3 gap-3">
-              {stats.map((s) => (
+              {stats().map((s) => (
                 <div key={s.label} className="rounded-2xl bg-white p-4 shadow-soft sm:p-6">
                   <dd className="display text-3xl text-indigo sm:text-4xl"><StatCounter value={s.value} suffix={s.suffix} /></dd>
                   <dt className="mt-1 text-xs font-medium text-muted sm:text-sm">{s.label}</dt>

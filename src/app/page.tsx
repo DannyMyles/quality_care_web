@@ -12,7 +12,7 @@ import { TrustStrip } from "@/components/trust-strip"
 import { ClientsSection } from "@/components/client-logos"
 import { CtaBand } from "@/components/cta-band"
 import { UpcomingClasses } from "@/components/upcoming-classes"
-import { certification, dispositions, highlights, intro, site, stats, values } from "@/content/site"
+import { certification, dispositions, highlights, intro, site, stats, values, yearsOfExperience } from "@/content/site"
 import { HeroSlideshow, type Slide } from "@/components/hero-slideshow"
 
 const slidePhotos = [
@@ -22,6 +22,9 @@ const slidePhotos = [
 ]
 const slides: Slide[] = highlights.map((h, i) => ({ ...h, ...slidePhotos[i] }))
 import { servicesIn } from "@/content/services"
+
+// Rebuilt hourly: the years-of-experience figure and the upcoming classes both depend on today's date.
+export const revalidate = 3600
 
 export default function HomePage() {
   return (
@@ -125,7 +128,7 @@ function Hero() {
       <div className="container-page mt-12 lg:mt-16">
         <Reveal>
           <dl className="grid grid-cols-1 divide-y divide-line rounded-[1.75rem] bg-white shadow-soft sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            {stats.map((s) => (
+            {stats().map((s) => (
               <div key={s.label} className="flex items-center justify-between gap-4 px-7 py-6 sm:flex-col sm:items-start sm:justify-start lg:flex-row lg:items-center lg:px-10">
                 <dt className="order-2 text-sm font-medium text-muted sm:order-none lg:order-2 lg:max-w-[8rem]">{s.label}</dt>
                 <dd className="display text-4xl text-ink sm:text-5xl">
@@ -167,7 +170,7 @@ function Introduction() {
           </div>
           <div className="absolute left-[-0.5rem] top-8 rounded-2xl bg-white px-5 py-4 shadow-lift sm:left-[-1.5rem]">
             <p className="display text-3xl text-indigo">
-              <StatCounter value={5} suffix="+" />
+              <StatCounter value={yearsOfExperience()} suffix="+" />
             </p>
             <p className="text-sm font-medium text-muted">Years of experience</p>
           </div>

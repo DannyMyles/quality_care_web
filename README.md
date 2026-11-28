@@ -31,6 +31,8 @@ Copy `.env.example` to `.env.local` and set:
 
 ### Common changes
 
+- **Years of experience:** worked out as the current year (in Nairobi) minus `foundedYear` (2017) in `site.ts`, so it goes up by itself every 1 January. The homepage refreshes hourly and About daily, so no rebuild is needed.
+
 - **Add a client:** put the logo in `public/images/clients/` and add one line to `clients` in `site.ts`. Up to five clients show as large still tiles, each once; from six the logos scroll in a band (two rows from fourteen).
 - **Show the office on the map:** set `mapQuery` and `mapLabel` in `site.ts` to the office address or building name.
 - **WhatsApp:** the chat widget uses `whatsapp` in `site.ts` (currently `254715226997`). Set it to `null` to hide the widget.

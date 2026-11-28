@@ -57,9 +57,21 @@ export const highlights = [
   },
 ]
 
-/** Counters shown on the current homepage. */
-export const stats = [
-  { value: 5, suffix: "+", label: "Years of experience" },
+/**
+ * The year Quality Care started training. Confirmed by the client on 29 Nov 2026: the old site's
+ * "5+ years" was last edited in January 2022.
+ */
+export const foundedYear = 2017
+
+/** Whole years since foundedYear, by the calendar in Nairobi, so it goes up every 1 January. */
+export function yearsOfExperience(now = new Date()) {
+  const year = Number(new Intl.DateTimeFormat("en-KE", { timeZone: "Africa/Nairobi", year: "numeric" }).format(now))
+  return year - foundedYear
+}
+
+/** Counters shown on the homepage. Call it per request: the years figure changes with the date. */
+export const stats = () => [
+  { value: yearsOfExperience(), suffix: "+", label: "Years of experience" },
   { value: 500, suffix: "+", label: "Individuals trained" },
   { value: 1000, suffix: "+", label: "Lives saved" },
 ]
