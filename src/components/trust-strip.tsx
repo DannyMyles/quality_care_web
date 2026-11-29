@@ -7,7 +7,7 @@ import { Reveal } from "./reveal"
 export function ProofRow({ className }: { className?: string }) {
   return (
     <section className={`container-page ${className ?? ""}`} aria-labelledby="clients-title">
-      <Reveal className="grid gap-4 lg:grid-cols-2">
+      <Reveal className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="flex h-full items-center gap-5 rounded-[1.75rem] bg-white p-6 shadow-soft sm:gap-6 sm:p-8">
           <Image src={certification.badge} alt={certification.badgeAlt} width={512} height={512} className="size-20 shrink-0 rounded-full sm:size-32" />
           <div>

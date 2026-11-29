@@ -17,7 +17,7 @@ export function ClientsCard({ className }: { className?: string }) {
   if (!clients.length) return null
   const scrolling = clients.length >= SCROLL_FROM
   return (
-    <div className={cn("flex h-full flex-col rounded-[1.75rem] bg-white p-6 shadow-soft sm:p-8", className)}>
+    <div className={cn("flex h-full min-w-0 flex-col rounded-[1.75rem] bg-white p-6 shadow-soft sm:p-8", className)}>
       <p className="eyebrow">Our clients</p>
       <h2 id="clients-title" className="mt-3 text-xl font-bold leading-snug text-ink sm:text-2xl">
         Trusted by health organisations and workplaces
