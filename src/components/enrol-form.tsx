@@ -267,7 +267,7 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
 function Step({ n, done, children }: { n: number; done?: boolean; children: React.ReactNode }) {
   return (
     <p className="flex gap-3">
-      <span className={cn("grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold", done ? "bg-sky text-white" : "bg-white text-indigo")}>{n}</span>
+      <span className={cn("grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold", done ? "bg-sky-600 text-white" : "bg-white text-indigo")}>{n}</span>
       <span>{children}</span>
     </p>
   )

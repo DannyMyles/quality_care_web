@@ -6,7 +6,7 @@ type Variant = "primary" | "light" | "outline" | "outline-light" | "sky"
 
 const styles: Record<Variant, { base: string; dot: string }> = {
   primary: { base: "bg-indigo text-white hover:bg-indigo-600 shadow-[0_10px_24px_-10px_rgb(46_48_148/0.7)]", dot: "bg-white text-indigo" },
-  sky: { base: "bg-sky text-white hover:bg-sky-600 shadow-[0_10px_24px_-10px_rgb(0_163_224/0.7)]", dot: "bg-white text-sky-600" },
+  sky: { base: "bg-sky-600 text-white hover:bg-[#00688f] shadow-[0_10px_24px_-10px_rgb(0_163_224/0.7)]", dot: "bg-white text-sky-600" },
   light: { base: "bg-white text-ink hover:bg-ice", dot: "bg-indigo text-white" },
   outline: { base: "border border-ink/15 bg-white/60 text-ink hover:border-indigo hover:text-indigo", dot: "bg-lilac text-indigo" },
   "outline-light": { base: "border border-white/30 text-white hover:bg-white/10", dot: "bg-white/15 text-white" },

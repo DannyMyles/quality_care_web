@@ -86,6 +86,7 @@ export function ClassCalendar({ classes, courses, initialCourse }: { classes: Li
                 type="button"
                 onClick={() => setView(v)}
                 aria-pressed={view === v}
+                aria-label={`${label} view`}
                 className={cn("flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors", view === v ? "bg-ink text-white" : "text-ink hover:bg-mist")}
               >
                 <Icon className="size-4" aria-hidden />
@@ -277,7 +278,7 @@ function MonthView({ classes, colour, month, canBack, canNext, onMove }: { class
           const list = on(iso)
           return (
             <div key={i} className={cn("min-h-20 border-b border-line/70 p-1 sm:min-h-28 sm:p-1.5", edge)}>
-              <span className={cn("grid size-6 place-items-center rounded-full text-xs font-semibold", iso === today ? "bg-sky text-white" : list.length ? "text-ink" : "text-muted/70")}>{n}</span>
+              <span className={cn("grid size-6 place-items-center rounded-full text-xs font-semibold", iso === today ? "bg-sky-600 text-white" : list.length ? "text-ink" : "text-muted/70")}>{n}</span>
               <div className="mt-1 space-y-1">
                 {list.slice(0, 3).map((c) => {
                   const startsHere = c.start_date === iso

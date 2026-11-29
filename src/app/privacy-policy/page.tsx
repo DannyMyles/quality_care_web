@@ -82,7 +82,7 @@ export default function PrivacyPage() {
               <ul>
                 <li>Enquiries sent through this website are stored in Quality Care&apos;s own business management system, which is hosted for us by our technology provider under our instructions.</li>
                 <li>Our email and website hosting providers handle messages and site traffic on our behalf.</li>
-                <li>Our Contact page can show a map from Google Maps. It loads only if you choose to show it; Google may then collect information under its own privacy policy.</li>
+                <li>Our Contact page can show a map from Google Maps. It loads only if you accept cookies or choose to show it; Google may then collect information under its own privacy policy.</li>
                 <li>If you contact us through WhatsApp, your messages are handled by WhatsApp under its own privacy policy.</li>
                 <li>We may disclose information where the law requires us to.</li>
               </ul>

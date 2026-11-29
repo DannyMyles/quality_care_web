@@ -10,7 +10,7 @@ import { site } from "@/content/site"
 export function ContactDock() {
   return (
     <>
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/90 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl md:hidden">
+      <nav aria-label="Quick contact" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/90 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl md:hidden">
         <div className="grid grid-cols-[1fr_1fr_1.4fr] gap-2">
           <a href={site.phones[0].href} className="flex flex-col items-center justify-center gap-1 rounded-2xl bg-ice py-2 text-xs font-semibold text-ink">
             <Phone className="size-[18px] text-sky-600" aria-hidden /> Call
@@ -22,7 +22,7 @@ export function ContactDock() {
             Book a class
           </Link>
         </div>
-      </div>
+      </nav>
       {site.whatsapp && <WhatsAppWidget number={site.whatsapp} />}
     </>
   )

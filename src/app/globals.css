@@ -13,12 +13,12 @@
   --color-indigo: #2e3094; /* primary brand */
   --color-indigo-600: #25277d;
   --color-sky: #00a3e0; /* brand accent */
-  --color-sky-600: #0088bd;
+  --color-sky-600: #007dad; /* darkest sky that still reads as brand blue; 4.6:1 on white */
   --color-mist: #f5f7fb; /* page background */
   --color-ice: #e6f5fc; /* soft sky tint */
   --color-lilac: #eceefa; /* soft indigo tint */
   --color-slate: #4a5068; /* body text */
-  --color-muted: #6b7189;
+  --color-muted: #5f657d; /* passes 4.5:1 on white and on every tinted panel */
   --color-line: #e2e5f0;
 
   --radius-panel: 2rem;
@@ -28,6 +28,14 @@
   --shadow-lift: 0 2px 4px rgb(18 19 61 / 0.05), 0 28px 56px -20px rgb(18 19 61 / 0.28);
 
   --animate-marquee: marquee 40s linear infinite;
+  /* Entrance for content on the first screen. Pure CSS, so it starts with the first paint and never
+     waits for JavaScript (starting at 0.01, not 0, keeps it a "visible" paint for browsers). */
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-page: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  @keyframes rise {
+    from { opacity: 0.01; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
@@ -137,4 +145,13 @@
   & a { color: var(--color-indigo); font-weight: 600; text-decoration: underline; text-decoration-color: rgb(0 163 224 / 0.4); text-underline-offset: 3px; }
   & a:hover { text-decoration-color: var(--color-sky); }
   & strong { color: var(--color-ink); }
+}
+
+/* Visitors who already chose never see the banner, not even for a frame (set by the <head> script). */
+html[data-consent-set] .consent-banner:not([data-reopened]) { display: none; }
+
+/* On phones the cookie banner and the WhatsApp button would overlap; the button waits until it's answered. */
+@media (width < 40rem) {
+  html:not([data-consent-set]) .wa-widget,
+  html[data-consent-open] .wa-widget { display: none; }
 }

@@ -1,7 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ChevronRight } from "lucide-react"
-import { Reveal } from "./reveal"
 
 type Props = {
   eyebrow: string
@@ -33,12 +32,12 @@ export function PageHero({ eyebrow, title, text, image, imageAlt = "", visual, c
                 ))}
               </ol>
             </nav>
-            <Reveal>
+            <div className="animate-rise">
               <p className="eyebrow mt-8">{eyebrow}</p>
               <h1 className="display mt-4 text-[2.4rem] sm:text-5xl lg:text-[3.6rem]">{title}</h1>
               {text && <p className="mt-6 max-w-xl text-lg leading-relaxed">{text}</p>}
               {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
-            </Reveal>
+            </div>
           </div>
           <div className="relative min-h-[18rem] p-3 sm:min-h-[24rem] lg:col-span-6 lg:p-4">
             <div className="relative h-full min-h-[18rem] overflow-hidden rounded-[1.5rem] sm:min-h-[24rem]">

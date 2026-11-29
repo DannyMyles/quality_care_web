@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { CalendarCheck, CheckCircle2, Phone, Smartphone } from "lucide-react"
 import { ClassCalendar } from "@/components/class-calendar"
-import { Reveal } from "@/components/reveal"
 import { getClasses, getCourses } from "@/lib/qc"
 import { day } from "@/lib/dates"
 import { site } from "@/content/site"
@@ -32,7 +31,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
   return (
     <>
       <section className="container-page pt-24 sm:pt-28">
-        <Reveal className="relative isolate overflow-hidden rounded-[2rem] bg-night px-6 py-10 text-white sm:px-10 sm:py-12 lg:px-14">
+        <div className="animate-rise relative isolate overflow-hidden rounded-[2rem] bg-night px-6 py-10 text-white sm:px-10 sm:py-12 lg:px-14">
           <div aria-hidden className="absolute -right-24 -top-32 -z-10 size-[28rem] rounded-full bg-indigo/70 blur-[110px]" />
           <div aria-hidden className="absolute -bottom-40 left-1/3 -z-10 size-[22rem] rounded-full bg-sky/25 blur-[110px]" />
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
@@ -58,14 +57,14 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
                   <s.icon className="size-5" aria-hidden />
                 </span>
                 <span>
-                  <span className="block text-xs font-bold uppercase tracking-[0.14em] text-white/45">Step {i + 1}</span>
+                  <span className="block text-xs font-bold uppercase tracking-[0.14em] text-white/65">Step {i + 1}</span>
                   <span className="block font-bold text-white">{s.title}</span>
                   <span className="block text-sm text-white/65">{s.text}</span>
                 </span>
               </li>
             ))}
           </ol>
-        </Reveal>
+        </div>
       </section>
 
       <section className="container-page mt-10 sm:mt-12">

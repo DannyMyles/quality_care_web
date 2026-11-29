@@ -1,6 +1,5 @@
 import Link from "next/link"
 import { ChevronRight } from "lucide-react"
-import { Reveal } from "./reveal"
 
 type Props = {
   eyebrow: string
@@ -22,12 +21,12 @@ export function LegalPage({ eyebrow, title, intro, updated, sections }: Props) {
               <li className="flex items-center gap-1"><ChevronRight className="size-3.5" aria-hidden /><span aria-current="page" className="text-ink">{title}</span></li>
             </ol>
           </nav>
-          <Reveal>
+          <div className="animate-rise">
             <p className="eyebrow mt-8">{eyebrow}</p>
             <h1 className="display mt-4 text-[2.4rem] sm:text-5xl lg:text-6xl">{title}</h1>
             <div className="mt-6 max-w-3xl text-lg leading-relaxed">{intro}</div>
             {updated && <p className="mt-6 text-sm font-medium text-muted">Last updated: {updated}</p>}
-          </Reveal>
+          </div>
         </div>
       </section>
 

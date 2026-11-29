@@ -8,8 +8,7 @@ import { ServicePhotoCard } from "@/components/service-card"
 import { ServiceIcon } from "@/components/icons"
 import { StatCounter } from "@/components/stat-counter"
 import { TeamGrid } from "@/components/team-grid"
-import { TrustStrip } from "@/components/trust-strip"
-import { ClientsSection } from "@/components/client-logos"
+import { ProofRow } from "@/components/trust-strip"
 import { CtaBand } from "@/components/cta-band"
 import { UpcomingClasses } from "@/components/upcoming-classes"
 import { certification, dispositions, highlights, intro, site, stats, values, yearsOfExperience } from "@/content/site"
@@ -30,10 +29,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <section className="container-page" aria-label="Certification">
-        <TrustStrip />
-      </section>
-      <ClientsSection />
+      <ProofRow />
       <Introduction />
       <Services />
       <UpcomingClasses title="Book your next class" />
@@ -56,9 +52,9 @@ function Hero() {
         className="absolute inset-x-0 top-0 -z-10 h-[46rem] bg-[radial-gradient(60%_55%_at_80%_10%,var(--color-ice),transparent_70%),radial-gradient(45%_45%_at_5%_20%,var(--color-lilac),transparent_70%)]"
       />
       <div className="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-        <Reveal className="min-w-0 lg:col-span-5">
+        <div className="min-w-0 animate-rise lg:col-span-5">
           <p className="inline-flex items-center gap-2 rounded-full border border-white bg-white/80 py-1.5 pl-1.5 pr-4 text-sm font-semibold text-ink shadow-soft">
-            <span className="grid size-7 place-items-center rounded-full bg-sky text-white">
+            <span className="grid size-7 place-items-center rounded-full bg-sky-600 text-white">
               <ShieldCheck className="size-4" aria-hidden />
             </span>
             {site.tagline}
@@ -97,9 +93,9 @@ function Hero() {
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.12} className="min-w-0 lg:col-span-7">
+        <div className="min-w-0 animate-rise [animation-delay:120ms] lg:col-span-7">
           <div className="relative h-[26rem] sm:h-[34rem] lg:h-[40rem]">
             <div className="absolute right-0 top-0 h-[84%] w-full overflow-hidden rounded-[2rem] shadow-lift sm:w-[90%]">
               <HeroSlideshow slides={slides} />
@@ -122,11 +118,11 @@ function Hero() {
               </p>
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
 
       <div className="container-page mt-12 lg:mt-16">
-        <Reveal>
+        <div className="animate-rise [animation-delay:200ms]">
           <dl className="grid grid-cols-1 divide-y divide-line rounded-[1.75rem] bg-white shadow-soft sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {stats().map((s) => (
               <div key={s.label} className="flex items-center justify-between gap-4 px-7 py-6 sm:flex-col sm:items-start sm:justify-start lg:flex-row lg:items-center lg:px-10">
@@ -137,7 +133,7 @@ function Hero() {
               </div>
             ))}
           </dl>
-        </Reveal>
+        </div>
       </div>
     </section>
   )
@@ -188,7 +184,7 @@ function Introduction() {
             {dispositions.map((d) => (
               <li key={d.title}>
                 <Link href={d.href} className="flex h-full items-start gap-3 rounded-2xl bg-white p-4 text-[0.95rem] font-semibold leading-snug text-ink shadow-soft transition-colors hover:text-indigo">
-                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-sky text-white">
+                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-sky-600 text-white">
                     <Check className="size-3.5" aria-hidden />
                   </span>
                   {d.title}
@@ -306,8 +302,8 @@ function WhyChoose() {
           </Reveal>
           <ol className="flex flex-col justify-center lg:col-span-7">
             {values.map((v, i) => (
-              <Reveal key={v.title} delay={i * 0.1}>
-                <li className="group grid grid-cols-[auto_1fr] gap-6 border-t border-white/10 py-9 sm:gap-10">
+              <li key={v.title}>
+                <Reveal delay={i * 0.1} className="group grid grid-cols-[auto_1fr] gap-6 border-t border-white/10 py-9 sm:gap-10">
                   <span className="display text-5xl text-transparent [-webkit-text-stroke:1.5px_var(--color-sky)] transition-colors duration-500 group-hover:text-sky sm:text-7xl">
                     0{i + 1}
                   </span>
@@ -315,8 +311,8 @@ function WhyChoose() {
                     <h3 className="text-2xl font-bold text-white sm:text-3xl">{v.title}</h3>
                     <p className="mt-3 max-w-md text-lg leading-relaxed text-white/70">{v.text}</p>
                   </div>
-                </li>
-              </Reveal>
+                </Reveal>
+              </li>
             ))}
           </ol>
         </div>

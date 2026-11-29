@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Mail, MapPin, Phone } from "lucide-react"
 import { Logo } from "./logo"
+import { CookieSettingsLink } from "./cookie-banner"
 import { certification, intro, site } from "@/content/site"
 import { services } from "@/content/services"
 
@@ -55,7 +56,7 @@ export function Footer() {
           <a href={site.phones[0].href} className="group flex items-start gap-4">
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sky/15 text-sky"><Phone className="size-5" aria-hidden /></span>
             <span>
-              <span className="block text-xs font-bold uppercase tracking-[0.14em] text-white/45">Call us</span>
+              <span className="block text-xs font-bold uppercase tracking-[0.14em] text-white/65">Call us</span>
               {site.phones.map((p) => (
                 <span key={p.href} className="mt-1 block font-semibold text-white group-hover:text-sky">{p.display}</span>
               ))}
@@ -64,7 +65,7 @@ export function Footer() {
           <div className="flex items-start gap-4">
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sky/15 text-sky"><Mail className="size-5" aria-hidden /></span>
             <span className="min-w-0">
-              <span className="block text-xs font-bold uppercase tracking-[0.14em] text-white/45">Email us</span>
+              <span className="block text-xs font-bold uppercase tracking-[0.14em] text-white/65">Email us</span>
               {site.emails.map((e) => (
                 <a key={e} href={`mailto:${e}`} className="mt-1 block break-all font-semibold text-white hover:text-sky">{e}</a>
               ))}
@@ -73,7 +74,7 @@ export function Footer() {
           <div className="flex items-start gap-4">
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sky/15 text-sky"><MapPin className="size-5" aria-hidden /></span>
             <span>
-              <span className="block text-xs font-bold uppercase tracking-[0.14em] text-white/45">Postal address</span>
+              <span className="block text-xs font-bold uppercase tracking-[0.14em] text-white/65">Postal address</span>
               <span className="mt-1 block font-semibold text-white">{site.postal}</span>
             </span>
           </div>
@@ -85,6 +86,7 @@ export function Footer() {
             <li><Link href="/privacy-policy/" className="hover:text-white">Privacy Policy</Link></li>
             <li><Link href="/terms-of-use/" className="hover:text-white">Terms of Use</Link></li>
             <li><Link href="/cookie-policy/" className="hover:text-white">Cookie Policy</Link></li>
+            <li><CookieSettingsLink className="hover:text-white" /></li>
             <li><Link href="/faq/" className="hover:text-white">FAQ</Link></li>
           </ul>
           {site.socials.length > 0 && (

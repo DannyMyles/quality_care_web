@@ -39,7 +39,15 @@ async function pagesToCheck() {
       const errors = []
       page.on("pageerror", (e) => errors.push(e.message))
       page.on("console", (m) => m.type() === "error" && !m.text().includes("404") && errors.push(m.text()))
-      const res = await page.goto(BASE + path, { waitUntil: "networkidle" })
+      let res
+      try {
+        res = await page.goto(BASE + path, { waitUntil: "load", timeout: 60_000 })
+        await page.waitForLoadState("networkidle", { timeout: 10_000 }).catch(() => {})
+      } catch (e) {
+        problems.push(`${size.name} ${path}: didn't load (${e.message.split("\n")[0]})`)
+        await page.close()
+        continue
+      }
       // Scroll through so lazy images load.
       await page.evaluate(async () => {
         for (let y = 0; y < document.body.scrollHeight; y += 600) {
@@ -48,6 +56,13 @@ async function pagesToCheck() {
         }
       })
       await page.waitForTimeout(400)
+      // The map loads only on request: load it too, so anything the security policy blocks shows up.
+      const showMap = page.getByRole("button", { name: "Show map" })
+      if (await showMap.count()) {
+        await showMap.click()
+        await page.waitForTimeout(3000)
+        if (!(await page.locator("iframe[src*='google.com/maps']").count())) errors.push("the map didn't load after pressing Show map")
+      }
       const info = await page.evaluate(() => ({
         sideways: document.documentElement.scrollWidth - window.innerWidth,
         broken: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.currentSrc || i.src),

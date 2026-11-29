@@ -27,7 +27,7 @@ export function WhatsAppWidget({ number }: { number: string }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [course, setCourse] = useState<string | null>(null)
-  const panelRef = useRef<HTMLDivElement>(null)
+  const panelRef = useRef<HTMLElement>(null)
 
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
@@ -53,7 +53,7 @@ export function WhatsAppWidget({ number }: { number: string }) {
   const link = (text: string) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`
 
   return (
-    <div ref={panelRef} className="fixed bottom-[6.25rem] right-4 z-40 flex flex-col items-end md:bottom-6 md:right-6">
+    <aside aria-label="WhatsApp chat" ref={panelRef} className="wa-widget fixed bottom-[6.25rem] right-4 z-40 flex flex-col items-end md:bottom-6 md:right-6">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -112,6 +112,6 @@ export function WhatsAppWidget({ number }: { number: string }) {
           </motion.span>
         </AnimatePresence>
       </button>
-    </div>
+    </aside>
   )
 }

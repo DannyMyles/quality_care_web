@@ -17,8 +17,8 @@ export default function ContactPage() {
     <section className="container-page pt-28 sm:pt-32">
       <div className="grid gap-4 lg:grid-cols-12">
         {/* Left: details */}
-        <Reveal className="relative isolate flex flex-col overflow-hidden rounded-[2rem] bg-night p-6 text-white sm:p-10 lg:col-span-5">
-          <Image src="/images/cohort-halcyon-small.jpg" alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="-z-20 object-cover opacity-25" />
+        <div className="animate-rise relative isolate flex flex-col overflow-hidden rounded-[2rem] bg-night p-6 text-white sm:p-10 lg:col-span-5">
+          <Image src="/images/cohort-halcyon-small.jpg" alt="" fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="-z-20 object-cover opacity-25" />
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-night/70 via-night/90 to-night" />
           <p className="eyebrow text-sky before:bg-white">Contact us</p>
           <h1 className="display mt-4 text-[2.5rem] text-white sm:text-5xl">Get in touch.</h1>
@@ -48,10 +48,10 @@ export default function ContactPage() {
               Internationally certified to offer life-saving courses by the <span className="font-semibold text-white">American Heart Association</span>.
             </p>
           </div>
-        </Reveal>
+        </div>
 
         {/* Right: form */}
-        <Reveal delay={0.1} id="enquiry" className="scroll-mt-28 rounded-[2rem] bg-white p-6 shadow-soft sm:p-10 lg:col-span-7">
+        <div id="enquiry" className="animate-rise [animation-delay:100ms] scroll-mt-28 rounded-[2rem] bg-white p-6 shadow-soft sm:p-10 lg:col-span-7">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">Send an enquiry</p>
@@ -62,7 +62,7 @@ export default function ContactPage() {
             </p>
           </div>
           <ContactForm />
-        </Reveal>
+        </div>
       </div>
       <Reveal className="mt-4">
         <h2 className="sr-only">Find us</h2>
@@ -79,7 +79,7 @@ function ContactRow({ icon: Icon, label, children }: { icon: React.ElementType; 
         <Icon className="size-5" aria-hidden />
       </span>
       <div className="min-w-0">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/50">{label}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/65">{label}</p>
         <div className="mt-1 space-y-0.5">{children}</div>
       </div>
     </li>

@@ -47,9 +47,10 @@ export function GalleryGrid() {
               className="group relative block w-full overflow-hidden rounded-[1.5rem] bg-night"
               aria-label={`View larger: ${p.alt}`}
             >
+              {/* The button's label already describes the photo, so the image itself stays silent. */}
               <Image
                 src={p.src}
-                alt={p.alt}
+                alt=""
                 width={p.w}
                 height={p.h}
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"

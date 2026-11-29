@@ -42,6 +42,11 @@ sudo systemctl daemon-reload && sudo systemctl enable --now quality-care-website
 Then put nginx in front with `deploy/nginx.conf.example` and get a certificate with certbot.
 The config passes each visitor's address on (`X-Forwarded-For`); keep that line.
 
+The website sends its own security headers (content security policy, HSTS, no framing, and so on;
+see `next.config.ts`). Don't add a second set in nginx: two content security policies combine, and
+the stricter mix can block the Google map. If you embed something new (a video, an analytics
+script), add its address to the policy in `next.config.ts` first.
+
 ## 5. Check
 
 ```bash

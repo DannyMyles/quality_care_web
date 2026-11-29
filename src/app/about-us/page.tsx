@@ -8,8 +8,7 @@ import { Reveal } from "@/components/reveal"
 import { SectionHeading } from "@/components/section-heading"
 import { StatCounter } from "@/components/stat-counter"
 import { TeamGrid } from "@/components/team-grid"
-import { TrustStrip } from "@/components/trust-strip"
-import { ClientsSection } from "@/components/client-logos"
+import { ProofRow } from "@/components/trust-strip"
 import { CtaBand } from "@/components/cta-band"
 import { dispositions, intro, site, stats, values } from "@/content/site"
 
@@ -82,8 +81,8 @@ export default function AboutPage() {
             </Reveal>
             <ol className="space-y-4 lg:col-span-7">
               {dispositions.map((d, i) => (
-                <Reveal key={d.title} delay={i * 0.08}>
-                  <li className="group rounded-[1.75rem] border border-line bg-mist p-7 transition-colors hover:border-indigo/25 sm:p-9">
+                <li key={d.title}>
+                  <Reveal delay={i * 0.08} className="group rounded-[1.75rem] border border-line bg-mist p-7 transition-colors hover:border-indigo/25 sm:p-9">
                     <div className="flex items-center justify-between gap-4">
                       <span className="text-sm font-bold uppercase tracking-[0.14em] text-sky-600">0{i + 1}</span>
                       <Link href={d.href} aria-label={`Learn more about ${d.title}`} className="grid size-10 place-items-center rounded-full bg-white text-ink transition-all group-hover:rotate-45 group-hover:bg-indigo group-hover:text-white">
@@ -95,8 +94,8 @@ export default function AboutPage() {
                     {d.body.map((p) => (
                       <p key={p} className="mt-4 leading-relaxed">{p}</p>
                     ))}
-                  </li>
-                </Reveal>
+                  </Reveal>
+                </li>
               ))}
             </ol>
           </div>
@@ -128,10 +127,7 @@ export default function AboutPage() {
       </section>
 
       {/* Credential, then the clients band */}
-      <section className="container-page mt-6" aria-label="Certification">
-        <TrustStrip />
-      </section>
-      <ClientsSection />
+      <ProofRow className="mt-6" />
 
       {/* Team */}
       <section id="team" className="container-page mt-24 scroll-mt-28 sm:mt-32" aria-labelledby="team-title">

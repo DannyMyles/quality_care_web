@@ -4,29 +4,24 @@ import Link from "next/link"
 import { useEffect, useState } from "react"
 import { ExternalLink, MapPin } from "lucide-react"
 import { site } from "@/content/site"
-
-const KEY = "qc-map-allowed"
+import { CONSENT_EVENT, readConsent, type Consent } from "@/lib/consent"
 
 /**
- * Google Maps can set cookies, so the map only loads when the visitor asks for it.
- * Their choice is remembered in this browser, so they're asked once.
+ * Google Maps can set cookies, so the map loads by itself only for visitors who accepted cookies
+ * (see the cookie banner). Anyone else sees a placeholder, and "Show map" loads it for this visit.
  */
 export function LocationMap() {
   const q = encodeURIComponent(site.mapQuery)
   const [show, setShow] = useState(false)
 
   useEffect(() => {
-    try {
-      if (localStorage.getItem(KEY) === "1") setShow(true)
-    } catch {}
+    if (readConsent() === "accepted") setShow(true)
+    const onChange = (e: Event) => setShow((e as CustomEvent<Consent>).detail === "accepted")
+    window.addEventListener(CONSENT_EVENT, onChange)
+    return () => window.removeEventListener(CONSENT_EVENT, onChange)
   }, [])
 
-  const allow = () => {
-    setShow(true)
-    try {
-      localStorage.setItem(KEY, "1")
-    } catch {}
-  }
+  const allow = () => setShow(true)
 
   return (
     <div className="relative overflow-hidden rounded-[2rem] bg-white shadow-soft">
@@ -56,7 +51,7 @@ export function LocationMap() {
               Show map
             </button>
             <p className="mt-3 text-xs text-muted">
-              Loads Google Maps, which may set cookies. <Link href="/cookie-policy/" className="font-semibold text-indigo underline underline-offset-2">Cookie Policy</Link>
+              Loads Google Maps for this visit; Google may set cookies. <Link href="/cookie-policy/" className="font-semibold text-indigo underline underline-offset-2">Cookie Policy</Link>
             </p>
           </div>
         </div>
