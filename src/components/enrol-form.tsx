@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { AlertCircle, Building2, CheckCircle2, Loader2, Plus, Trash2, User } from "lucide-react"
+import { AlertCircle, Building2, CheckCircle2, Loader2, Minus, Plus, User } from "lucide-react"
 import { cn } from "./cn"
 import { kes } from "@/lib/dates"
 import { site } from "@/content/site"
@@ -22,7 +22,9 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
   const [kind, setKind] = useState<Kind>("Individual")
   const [contact, setContact] = useState({ contact_name: "", email: "", phone: "", institution: "" })
   const [me, setMe] = useState<Person>(blank())
-  const [people, setPeople] = useState<Person[]>([blank()])
+  // An institution says how many people; names are optional and can be sent later.
+  const [places, setPlaces] = useState(String(Math.max(1, Math.min(2, placesLeft ?? 2))))
+  const [names, setNames] = useState("")
   const [message, setMessage] = useState("")
   const [agree, setAgree] = useState(false)
   const [honey, setHoney] = useState("")
@@ -31,7 +33,8 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
   const [serverError, setServerError] = useState("")
   const [result, setResult] = useState<{ reference: string; participants: number; total_fee: number } | null>(null)
 
-  const count = kind === "Individual" ? 1 : people.length
+  const nameList = names.split(/\r?\n/).map((n) => n.trim()).filter(Boolean)
+  const count = kind === "Individual" ? 1 : Math.max(Number.parseInt(places, 10) || 0, 0)
   const clear = (key: string) => setErrors((e) => (e[key] ? Object.fromEntries(Object.entries(e).filter(([k]) => k !== key)) : e))
   const limit = Math.min(MAX, placesLeft ?? MAX)
 
@@ -43,12 +46,10 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
     if (contact.phone && !PHONE.test(contact.phone.trim())) e.phone = "Enter a valid phone number."
     else if (!contact.phone.trim()) e.phone = "Enter a phone number so we can reach you."
     if (kind === "Institution") {
-      people.forEach((p, i) => {
-        if (p.full_name.trim().length < 2) e[`p${i}.full_name`] = "Enter a full name."
-        if (p.email && !EMAIL.test(p.email.trim())) e[`p${i}.email`] = "Check this email."
-        if (p.phone && !PHONE.test(p.phone.trim())) e[`p${i}.phone`] = "Check this number."
-      })
-      if (people.length > limit) e.people = `Only ${limit} place${limit === 1 ? "" : "s"} can be requested on this class.`
+      if (!Number.isInteger(Number(places)) || count < 1) e.places = "Enter how many people you're enrolling."
+      else if (count > limit) e.places = `Only ${limit} place${limit === 1 ? "" : "s"} can be requested on this class.`
+      else if (nameList.length > count) e.names = `You listed ${nameList.length} names for ${count} place${count === 1 ? "" : "s"}. Add places or remove names.`
+      else if (nameList.some((n) => n.length < 2)) e.names = "Each name needs at least two letters."
     }
     if (!agree) e.agree = "Please confirm you agree."
     return e
@@ -74,7 +75,8 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
       phone: contact.phone.trim(),
       institution: kind === "Institution" ? contact.institution.trim() : undefined,
       participant: kind === "Individual" ? { profession: me.profession, id_number: me.id_number, registration_number: me.registration_number } : undefined,
-      participants: kind === "Institution" ? people : undefined,
+      places: kind === "Institution" ? count : undefined,
+      participants: kind === "Institution" ? nameList.map((full_name) => ({ full_name })) : undefined,
       message: message.trim() || undefined,
     }
     try {
@@ -173,48 +175,44 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
 
       {kind === "Institution" && (
         <fieldset className="mt-10">
-          <legend className="flex w-full items-center justify-between text-sm font-bold uppercase tracking-[0.14em] text-muted">Participants ({people.length})</legend>
-          <ul className="mt-4 space-y-3">
-            <AnimatePresence initial={false}>
-              {people.map((p, i) => (
-                <motion.li key={i} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
-                  <div className="rounded-2xl border border-line bg-mist/60 p-4">
-                    <div className="mb-3 flex items-center justify-between">
-                      <span className="text-sm font-bold text-ink">Participant {i + 1}</span>
-                      {people.length > 1 && (
-                        <button type="button" onClick={() => setPeople(people.filter((_, j) => j !== i))} className="flex items-center gap-1 rounded-full px-2 py-1 text-sm font-semibold text-muted hover:bg-white hover:text-[#b5152a]" aria-label={`Remove participant ${i + 1}`}>
-                          <Trash2 className="size-4" aria-hidden /> Remove
-                        </button>
-                      )}
-                    </div>
-                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                      {(["full_name", "email", "phone", "profession"] as const).map((f) => (
-                        <Field key={f} label={{ full_name: "Full name", email: "Email", phone: "Phone", profession: "Profession" }[f]} required={f === "full_name"} error={errors[`p${i}.${f}`]} small>
-                          <input
-                            data-field={`p${i}.${f}`}
-                            type={f === "email" ? "email" : f === "phone" ? "tel" : "text"}
-                            value={p[f]}
-                            onChange={(e) => { setPeople(people.map((x, j) => (j === i ? { ...x, [f]: e.target.value } : x))); clear(`p${i}.${f}`) }}
-                            className={input(!!errors[`p${i}.${f}`], true)}
-                          />
-                        </Field>
-                      ))}
-                    </div>
-                  </div>
-                </motion.li>
-              ))}
-            </AnimatePresence>
-          </ul>
-          {errors.people && <p className="mt-2 text-sm font-medium text-red-700">{errors.people}</p>}
-          <button
-            type="button"
-            disabled={people.length >= limit}
-            onClick={() => setPeople([...people, blank()])}
-            className="mt-3 flex items-center gap-2 rounded-full border border-dashed border-indigo/40 px-5 py-2.5 text-sm font-semibold text-indigo hover:bg-lilac disabled:opacity-40"
-          >
-            <Plus className="size-4" aria-hidden /> Add participant
-          </button>
-          {placesLeft !== null && <p className="mt-2 text-sm text-muted">{placesLeft} place{placesLeft === 1 ? "" : "s"} left on this class.</p>}
+          <legend className="text-sm font-bold uppercase tracking-[0.14em] text-muted">Participants</legend>
+          <div className="mt-4 grid gap-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-start">
+            <div>
+              <label htmlFor="enrol-places" className="mb-1.5 block text-sm font-semibold text-ink">
+                Number of participants <span className="text-indigo">*</span>
+              </label>
+              <div className="flex items-center rounded-xl border border-line bg-white">
+                <button type="button" aria-label="One fewer" onClick={() => { setPlaces(String(Math.max(1, count - 1))); clear("places") }} disabled={count <= 1} className="grid size-12 place-items-center rounded-l-xl text-ink hover:bg-mist disabled:opacity-30">
+                  <Minus className="size-4" aria-hidden />
+                </button>
+                <input
+                  id="enrol-places"
+                  data-field="places"
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  max={limit}
+                  value={places}
+                  onChange={(e) => { setPlaces(e.target.value); clear("places") }}
+                  className="h-12 w-16 border-x border-line text-center text-lg font-bold text-ink [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                />
+                <button type="button" aria-label="One more" onClick={() => { setPlaces(String(Math.min(limit, count + 1))); clear("places") }} disabled={count >= limit} className="grid size-12 place-items-center rounded-r-xl text-ink hover:bg-mist disabled:opacity-30">
+                  <Plus className="size-4" aria-hidden />
+                </button>
+              </div>
+              {errors.places ? <span className="mt-1.5 block text-sm font-medium text-red-700">{errors.places}</span> : placesLeft !== null && <span className="mt-1.5 block text-xs text-muted">{placesLeft} place{placesLeft === 1 ? "" : "s"} left on this class.</span>}
+            </div>
+            <Field label="Names (optional)" error={errors.names} hint={`One name per line, as it should appear on certificates. You can also send names later.${nameList.length ? ` ${nameList.length} of ${count} given.` : ""}`}>
+              <textarea
+                data-field="names"
+                rows={4}
+                value={names}
+                onChange={(e) => { setNames(e.target.value); clear("names") }}
+                placeholder={"Jane Wanjiru\nPeter Otieno"}
+                className={cn(input(!!errors.names), "py-3")}
+              />
+            </Field>
+          </div>
         </fieldset>
       )}
 

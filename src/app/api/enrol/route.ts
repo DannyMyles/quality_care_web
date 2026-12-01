@@ -22,6 +22,8 @@ type Payload = {
   institution?: string
   participant?: Person
   participants?: Person[]
+  /** Institutions: how many people. Names are optional and can follow. */
+  places?: number
   message?: string
 }
 
@@ -59,26 +61,29 @@ export async function POST(req: Request) {
     if (!EMAIL.test(email) || !(data.contact_name ?? "").trim()) return NextResponse.json({ error: "Please give your name and a valid email address." }, { status: 422 })
     const institution = data.enrolment_type === "Institution"
     const people: Person[] = institution ? (data.participants ?? []).filter((p) => (p.full_name ?? "").trim()) : [{ ...data.participant, full_name: data.contact_name, email, phone: data.phone }]
-    if (!people.length || people.length > 50) return NextResponse.json({ error: "Please list between 1 and 50 participants." }, { status: 422 })
+    const places = institution ? Math.floor(Number(data.places) || people.length) : 1
+    if (places < 1 || places > 50) return NextResponse.json({ error: "Please ask for between 1 and 50 places." }, { status: 422 })
+    if (people.length > places) return NextResponse.json({ error: `${people.length} names were given for ${places} place(s).` }, { status: 422 })
 
     if (!(await contactInboxOpen(new URL(target.url).origin))) {
       return NextResponse.json({ error: "Online enrolment is temporarily unavailable." }, { status: 503 })
     }
     const reference = `WEB-${Date.now().toString(36).toUpperCase()}`
-    const total = people.length * c.fee
+    const total = places * c.fee
     const line = (p: Person, i: number) => `${i + 1}. ${p.full_name}${[p.profession, p.email, p.phone, p.id_number && `ID ${p.id_number}`, p.registration_number && `Reg. ${p.registration_number}`].filter(Boolean).map((x) => `, ${x}`).join("")}`
     const message = [
       `ENROLMENT REQUEST ${reference}`,
       "",
       `Course: ${c.course_name} (${c.course})`,
       `Dates: ${dateRange(c.start_date, c.end_date)}`,
-      `Fee: ${kes(c.fee)} per person, ${kes(total)} for ${people.length} place${people.length === 1 ? "" : "s"}`,
+      `Fee: ${kes(c.fee)} per person, ${kes(total)} for ${places} place${places === 1 ? "" : "s"}`,
       "",
       `Enrolling as: ${institution ? `Institution: ${data.institution ?? ""}` : "Individual"}`,
       `Contact: ${data.contact_name}, ${email}${data.phone ? `, ${data.phone}` : ""}`,
       "",
-      "Participants:",
+      `Participants (${places}):`,
       ...people.map(line),
+      ...(places > people.length ? [`${places - people.length} place(s): names to follow`] : []),
       ...(data.message ? ["", "Message:", data.message] : []),
     ].join("\n")
     const res = await fetch(target.url, {
@@ -89,7 +94,7 @@ export async function POST(req: Request) {
       cache: "no-store",
     })
     if (!res.ok) return NextResponse.json({ error: "We couldn't send your enrolment just now." }, { status: 502 })
-    return NextResponse.json({ reference, participants: people.length, total_fee: total })
+    return NextResponse.json({ reference, participants: places, total_fee: total })
   } catch {
     return NextResponse.json({ error: "We couldn't reach our booking system. Please try again or call us." }, { status: 502 })
   }
