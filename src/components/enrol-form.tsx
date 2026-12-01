@@ -22,9 +22,8 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
   const [kind, setKind] = useState<Kind>("Individual")
   const [contact, setContact] = useState({ contact_name: "", email: "", phone: "", institution: "" })
   const [me, setMe] = useState<Person>(blank())
-  // An institution says how many people; names are optional and can be sent later.
+  // An institution says how many people; names are collected later.
   const [places, setPlaces] = useState(String(Math.max(1, Math.min(2, placesLeft ?? 2))))
-  const [names, setNames] = useState("")
   const [message, setMessage] = useState("")
   const [agree, setAgree] = useState(false)
   const [honey, setHoney] = useState("")
@@ -33,7 +32,6 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
   const [serverError, setServerError] = useState("")
   const [result, setResult] = useState<{ reference: string; participants: number; total_fee: number } | null>(null)
 
-  const nameList = names.split(/\r?\n/).map((n) => n.trim()).filter(Boolean)
   const count = kind === "Individual" ? 1 : Math.max(Number.parseInt(places, 10) || 0, 0)
   const clear = (key: string) => setErrors((e) => (e[key] ? Object.fromEntries(Object.entries(e).filter(([k]) => k !== key)) : e))
   const limit = Math.min(MAX, placesLeft ?? MAX)
@@ -48,8 +46,6 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
     if (kind === "Institution") {
       if (!Number.isInteger(Number(places)) || count < 1) e.places = "Enter how many people you're enrolling."
       else if (count > limit) e.places = `Only ${limit} place${limit === 1 ? "" : "s"} can be requested on this class.`
-      else if (nameList.length > count) e.names = `You listed ${nameList.length} names for ${count} place${count === 1 ? "" : "s"}. Add places or remove names.`
-      else if (nameList.some((n) => n.length < 2)) e.names = "Each name needs at least two letters."
     }
     if (!agree) e.agree = "Please confirm you agree."
     return e
@@ -76,7 +72,6 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
       institution: kind === "Institution" ? contact.institution.trim() : undefined,
       participant: kind === "Individual" ? { profession: me.profession, id_number: me.id_number, registration_number: me.registration_number } : undefined,
       places: kind === "Institution" ? count : undefined,
-      participants: kind === "Institution" ? nameList.map((full_name) => ({ full_name })) : undefined,
       message: message.trim() || undefined,
     }
     try {
@@ -176,12 +171,12 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
       {kind === "Institution" && (
         <fieldset className="mt-10">
           <legend className="text-sm font-bold uppercase tracking-[0.14em] text-muted">Participants</legend>
-          <div className="mt-4 grid gap-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-start">
+          <div className="mt-4">
             <div>
               <label htmlFor="enrol-places" className="mb-1.5 block text-sm font-semibold text-ink">
                 Number of participants <span className="text-indigo">*</span>
               </label>
-              <div className="flex items-center rounded-xl border border-line bg-white">
+              <div className="inline-flex items-center rounded-xl border border-line bg-white">
                 <button type="button" aria-label="One fewer" onClick={() => { setPlaces(String(Math.max(1, count - 1))); clear("places") }} disabled={count <= 1} className="grid size-12 place-items-center rounded-l-xl text-ink hover:bg-mist disabled:opacity-30">
                   <Minus className="size-4" aria-hidden />
                 </button>
@@ -202,16 +197,6 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
               </div>
               {errors.places ? <span className="mt-1.5 block text-sm font-medium text-red-700">{errors.places}</span> : placesLeft !== null && <span className="mt-1.5 block text-xs text-muted">{placesLeft} place{placesLeft === 1 ? "" : "s"} left on this class.</span>}
             </div>
-            <Field label="Names (optional)" error={errors.names} hint={`One name per line, as it should appear on certificates. You can also send names later.${nameList.length ? ` ${nameList.length} of ${count} given.` : ""}`}>
-              <textarea
-                data-field="names"
-                rows={4}
-                value={names}
-                onChange={(e) => { setNames(e.target.value); clear("names") }}
-                placeholder={"Jane Wanjiru\nPeter Otieno"}
-                className={cn(input(!!errors.names), "py-3")}
-              />
-            </Field>
           </div>
         </fieldset>
       )}
