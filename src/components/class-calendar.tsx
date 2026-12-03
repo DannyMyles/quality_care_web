@@ -87,7 +87,7 @@ export function ClassCalendar({ classes, courses, initialCourse }: { classes: Li
                 onClick={() => setView(v)}
                 aria-pressed={view === v}
                 aria-label={`${label} view`}
-                className={cn("flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors", view === v ? "bg-ink text-white" : "text-ink hover:bg-mist")}
+                className={cn("flex items-center gap-1.5 rounded-sm px-3.5 py-1.5 text-sm font-semibold transition-colors", view === v ? "bg-sky-600 text-white" : "text-ink hover:bg-mist")}
               >
                 <Icon className="size-4" aria-hidden />
                 <span className="hidden sm:inline">{label}</span>
@@ -120,14 +120,14 @@ function CourseButton({ active, onClick, code, name, note, colour }: { active: b
       aria-pressed={active}
       title={name}
       className={cn(
-        "group flex shrink-0 items-center gap-3 rounded-2xl border text-left transition-all",
+        "group flex shrink-0 items-center gap-3 rounded-sm border text-left transition-all",
         "px-3 py-2 lg:w-full lg:px-3.5 lg:py-3",
         active ? "border-transparent bg-white shadow-lift ring-2 ring-indigo/80" : "border-line bg-white/70 hover:bg-white hover:shadow-soft",
       )}
     >
       <span className="size-2.5 shrink-0 rounded-full lg:hidden" style={{ backgroundColor: colour }} aria-hidden />
       <span className="text-sm font-bold text-ink lg:hidden">{code === "ALL" ? "All" : code}</span>
-      <span className="hidden h-10 w-[3.25rem] shrink-0 place-items-center rounded-xl text-[0.68rem] font-bold tracking-wide text-white lg:grid" style={{ backgroundColor: colour }}>
+      <span className="hidden h-10 w-[3.25rem] shrink-0 place-items-center rounded-sm text-[0.68rem] font-bold tracking-wide text-white lg:grid" style={{ backgroundColor: colour }}>
         {code === "ALL" ? <CalendarDays className="size-5" aria-hidden /> : code}
       </span>
       <span className="hidden min-w-0 lg:block">
@@ -161,12 +161,12 @@ function Agenda({ classes, colour }: { classes: LiveClass[]; colour: (c: string)
             <ol className="mt-5 space-y-3">
               {[...dates.entries()].map(([iso, list]) => (
                 <li key={iso} className="grid grid-cols-[3.75rem_minmax(0,1fr)] gap-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
-                  <div className="flex flex-col items-center rounded-2xl bg-white py-3 text-center shadow-soft">
+                  <div className="flex flex-col items-center rounded-sm bg-white py-3 text-center shadow-soft">
                     <span className="text-[0.7rem] font-bold uppercase tracking-wider text-sky-600">{weekdayShort.format(day(iso))}</span>
                     <span className="display text-3xl leading-none text-ink sm:text-4xl">{day(iso).getUTCDate()}</span>
                     <span className="mt-0.5 text-xs font-semibold text-muted">{monthShort.format(day(iso))}</span>
                   </div>
-                  <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
+                  <ul className="divide-y divide-line overflow-hidden rounded-sm border border-line bg-white">
                     {list.map((c) => (
                       <li key={c.id}>
                         <ClassRow c={c} colour={colour(c.course)} />
@@ -208,12 +208,12 @@ function ClassRow({ c, colour }: { c: LiveClass; colour: string }) {
           <Places c={c} />
         </div>
         {c.open ? (
-          <span className="flex items-center gap-1.5 rounded-full bg-indigo py-2 pl-4 pr-2 text-sm font-semibold text-white transition-colors group-hover:bg-indigo-600">
+          <span className="flex items-center gap-1.5 rounded-sm bg-indigo py-2 pl-4 pr-2 text-sm font-semibold text-white transition-colors group-hover:bg-indigo-600">
             Enrol
             <span className="grid size-6 place-items-center rounded-full bg-white/20 transition-transform group-hover:rotate-45"><ArrowUpRight className="size-3.5" aria-hidden /></span>
           </span>
         ) : (
-          <span className="rounded-full bg-mist px-3 py-1.5 text-xs font-semibold text-muted">{c.closed_reason ?? "Closed"}</span>
+          <span className="rounded-sm bg-mist px-3 py-1.5 text-xs font-semibold text-muted">{c.closed_reason ?? "Closed"}</span>
         )}
       </div>
     </div>
@@ -223,7 +223,7 @@ function ClassRow({ c, colour }: { c: LiveClass; colour: string }) {
       {inner}
     </Link>
   ) : (
-    <div className="opacity-70">{inner}</div>
+    <div className="bg-paper/60">{inner}</div>
   )
 }
 
@@ -241,7 +241,7 @@ function Places({ c }: { c: LiveClass }) {
 /** Compact card used on the homepage and course pages. */
 export function ClassCard({ c, colour }: { c: LiveClass; colour: string }) {
   return (
-    <article className="h-full overflow-hidden rounded-[1.5rem] border border-line bg-white shadow-soft transition-shadow hover:shadow-lift">
+    <article className="h-full overflow-hidden rounded-sm border border-line bg-white shadow-soft transition-shadow hover:shadow-lift">
       <ClassRow c={c} colour={colour} />
     </article>
   )
@@ -258,7 +258,7 @@ function MonthView({ classes, colour, month, canBack, canNext, onMove }: { class
   const on = (iso: string) => classes.filter((c) => c.start_date <= iso && c.end_date >= iso)
 
   return (
-    <div className="overflow-hidden rounded-[1.75rem] border border-line bg-white">
+    <div className="overflow-hidden rounded-sm border border-line bg-white">
       <div className="flex items-center justify-between px-4 py-4 sm:px-6">
         <h2 className="display text-2xl">{monthName.format(first)}</h2>
         <div className="flex gap-2">
@@ -308,11 +308,11 @@ function MonthView({ classes, colour, month, canBack, canNext, onMove }: { class
 
 function Empty({ course }: { course?: string }) {
   return (
-    <div className="rounded-[1.75rem] border border-dashed border-line bg-white px-6 py-16 text-center">
+    <div className="rounded-sm border border-dashed border-line bg-white px-6 py-16 text-center">
       <CalendarDays className="mx-auto size-10 text-sky" aria-hidden />
       <p className="mt-4 text-lg font-bold text-ink">No {course ? `${course} ` : ""}classes scheduled yet</p>
       <p className="mx-auto mt-2 max-w-md">New dates are added regularly. Send us an enquiry and we&apos;ll let you know when the next class opens.</p>
-      <Link href="/contact-us/#enquiry" className="mt-6 inline-block rounded-full bg-indigo px-5 py-2.5 font-semibold text-white">Ask about dates</Link>
+      <Link href="/contact-us/#enquiry" className="mt-6 inline-block rounded-sm bg-indigo px-5 py-2.5 font-semibold text-white">Ask about dates</Link>
     </div>
   )
 }

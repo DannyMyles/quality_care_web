@@ -54,11 +54,11 @@ export function CookieBanner() {
       aria-labelledby="cookie-title"
       aria-describedby="cookie-text"
       data-reopened={reopened || undefined}
-      className="consent-banner fixed inset-x-3 bottom-[5.75rem] z-[45] animate-rise sm:inset-x-auto sm:left-6 sm:w-[26rem] md:bottom-6"
+      className="consent-banner fixed inset-x-3 bottom-3 z-[45] animate-rise sm:inset-x-auto sm:left-6 sm:w-[26rem] md:bottom-6"
     >
-      <div className="rounded-[1.5rem] bg-white p-5 shadow-lift ring-1 ring-black/5 sm:p-6">
+      <div className="rounded-sm bg-white p-5 shadow-lift ring-1 ring-black/5 sm:p-6">
         <div className="flex items-start gap-4">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-ice text-sky-600">
+          <span className="grid size-11 shrink-0 place-items-center rounded-sm bg-ice text-sky-600">
             <Cookie className="size-6" aria-hidden />
           </span>
           <div>
@@ -78,7 +78,7 @@ export function CookieBanner() {
           <button
             type="button"
             onClick={() => choose("rejected")}
-            className="min-h-11 rounded-full border border-line px-4 text-sm font-semibold text-ink transition-colors hover:border-indigo hover:text-indigo"
+            className="min-h-11 rounded-sm border border-line px-4 text-sm font-semibold text-ink transition-colors hover:border-indigo hover:text-indigo"
           >
             Essential only
           </button>
@@ -86,7 +86,7 @@ export function CookieBanner() {
             ref={acceptRef}
             type="button"
             onClick={() => choose("accepted")}
-            className="min-h-11 rounded-full bg-indigo px-4 text-sm font-semibold text-white transition-colors hover:bg-indigo-600"
+            className="min-h-11 rounded-sm bg-indigo px-4 text-sm font-semibold text-white transition-colors hover:bg-indigo-600"
           >
             Accept all
           </button>

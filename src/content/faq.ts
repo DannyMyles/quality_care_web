@@ -8,7 +8,7 @@ export const faqs: { q: string; a: string; link?: { label: string; href: string 
   {
     q: "Who are your courses for?",
     a: "We equip both non-medics and health care providers with life-saving, applicable knowledge on how to respond to emergencies. Our Corporate Training brings these skills to workplaces, and our Health Care Providers Training covers advanced life support for clinicians.",
-    link: { label: "Browse all services", href: "/services/" },
+    link: { label: "Browse all courses", href: "/services/" },
   },
   {
     q: "Which courses do you offer?",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { GalleryGrid } from "@/components/gallery-grid"
 import { CtaBand } from "@/components/cta-band"
-import { SectionHeading } from "@/components/section-heading"
+import { PageHero } from "@/components/page-hero"
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -12,16 +12,15 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <>
-      <section className="container-page pt-28 sm:pt-32">
-        <div className="animate-rise flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading as="h1" eyebrow="Gallery" title="Inside our training." />
-          <p className="max-w-md text-lg leading-relaxed">
-            Real moments from our classes: rigorous theory and practical training, and the people who take part.
-          </p>
-        </div>
-        <div className="mt-12">
-          <GalleryGrid />
-        </div>
+      <PageHero
+        eyebrow="Gallery"
+        title={<>Inside our <em className="text-sky-soft">training</em>.</>}
+        text="Real moments from our classes: rigorous theory and practical training, and the people who take part."
+        image="/images/cohort-outdoor.jpg"
+        crumbs={[{ label: "Home", href: "/" }, { label: "Gallery" }]}
+      />
+      <section className="container-page py-20 sm:py-24">
+        <GalleryGrid />
       </section>
       <CtaBand title="Join our next class." />
     </>

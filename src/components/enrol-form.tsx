@@ -5,7 +5,6 @@ import { useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { AlertCircle, Building2, CheckCircle2, Loader2, Minus, Plus, User } from "lucide-react"
 import { cn } from "./cn"
-import { kes } from "@/lib/dates"
 import { site } from "@/content/site"
 
 type Kind = "Individual" | "Institution"
@@ -18,7 +17,7 @@ const MAX = 50
 
 type Errors = Record<string, string>
 
-export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: number; placesLeft: number | null }) {
+export function EnrolForm({ classId, placesLeft }: { classId: string; placesLeft: number | null }) {
   const [kind, setKind] = useState<Kind>("Individual")
   const [contact, setContact] = useState({ contact_name: "", email: "", phone: "", institution: "" })
   const [me, setMe] = useState<Person>(blank())
@@ -30,7 +29,7 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle")
   const [serverError, setServerError] = useState("")
-  const [result, setResult] = useState<{ reference: string; participants: number; total_fee: number } | null>(null)
+  const [result, setResult] = useState<{ reference: string; participants: number } | null>(null)
 
   const count = kind === "Individual" ? 1 : Math.max(Number.parseInt(places, 10) || 0, 0)
   const clear = (key: string) => setErrors((e) => (e[key] ? Object.fromEntries(Object.entries(e).filter(([k]) => k !== key)) : e))
@@ -99,13 +98,13 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
         </motion.span>
         <h2 className="mt-6 text-3xl font-bold">Request received</h2>
         <p className="mt-2 text-lg">Your reference is <strong className="text-indigo">{result.reference}</strong></p>
-        <div className="mx-auto mt-8 max-w-md space-y-3 rounded-2xl bg-mist p-6 text-left">
-          <Step n={1} done>We&apos;ve received your request for {result.participants} place{result.participants === 1 ? "" : "s"}{result.total_fee ? ` (${kes(result.total_fee)})` : ""}.</Step>
+        <div className="mx-auto mt-8 max-w-md space-y-3 rounded-sm bg-mist p-6 text-left">
+          <Step n={1} done>We&apos;ve received your request for {result.participants} place{result.participants === 1 ? "" : "s"}.</Step>
           <Step n={2}>Our team confirms your place and emails you.</Step>
           <Step n={3}>Your invoice follows by email, with a link to pay by M-Pesa.</Step>
         </div>
         <p className="mt-6 text-sm text-muted">A copy has been sent to {contact.email}. Questions? Call <a href={site.phones[0].href} className="font-semibold text-indigo">{site.phones[0].display}</a>.</p>
-        <Link href="/calendar/" className="mt-8 inline-block rounded-full border border-line px-6 py-3 font-semibold text-ink hover:border-indigo hover:text-indigo">Back to the Training Calendar</Link>
+        <Link href="/calendar/" className="mt-8 inline-block rounded-sm border border-line px-6 py-3 font-semibold text-ink hover:border-indigo hover:text-indigo">Back to the Training Calendar</Link>
       </motion.div>
     )
   }
@@ -126,9 +125,9 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
             role="radio"
             aria-checked={kind === value}
             onClick={() => { setKind(value); setErrors({}) }}
-            className={cn("flex items-start gap-3 rounded-2xl border-2 p-4 text-left transition-colors", kind === value ? "border-indigo bg-lilac" : "border-line hover:border-indigo/40")}
+            className={cn("flex items-start gap-3 rounded-sm border-2 p-4 text-left transition-colors", kind === value ? "border-indigo bg-lilac" : "border-line hover:border-indigo/40")}
           >
-            <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", kind === value ? "bg-indigo text-white" : "bg-mist text-ink")}><Icon className="size-5" aria-hidden /></span>
+            <span className={cn("grid size-10 shrink-0 place-items-center rounded-sm", kind === value ? "bg-indigo text-white" : "bg-mist text-ink")}><Icon className="size-5" aria-hidden /></span>
             <span>
               <span className="block font-bold text-ink">{label}</span>
               <span className="block text-sm text-muted">{note}</span>
@@ -176,7 +175,7 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
               <label htmlFor="enrol-places" className="mb-1.5 block text-sm font-semibold text-ink">
                 Number of participants <span className="text-indigo">*</span>
               </label>
-              <div className="inline-flex items-center rounded-xl border border-line bg-white">
+              <div className="inline-flex items-center rounded-sm border border-line bg-white">
                 <button type="button" aria-label="One fewer" onClick={() => { setPlaces(String(Math.max(1, count - 1))); clear("places") }} disabled={count <= 1} className="grid size-12 place-items-center rounded-l-xl text-ink hover:bg-mist disabled:opacity-30">
                   <Minus className="size-4" aria-hidden />
                 </button>
@@ -211,15 +210,9 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
         <label>Website<input tabIndex={-1} autoComplete="off" value={honey} onChange={(e) => setHoney(e.target.value)} /></label>
       </div>
 
-      <div className="mt-8 flex flex-col gap-4 rounded-2xl bg-ice p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-sm text-slate">{count} place{count === 1 ? "" : "s"} × {kes(fee)}</p>
-          <p className="display text-3xl text-ink">{kes(count * fee)}</p>
-          <p className="text-xs text-muted">Nothing is charged now. You&apos;ll pay after we confirm.</p>
-        </div>
-      </div>
+      <p className="mt-8 text-sm text-muted">Nothing is charged now. We&apos;ll confirm your place and send your invoice.</p>
 
-      <label className="mt-6 flex items-start gap-3 text-sm">
+      <label className="mt-4 flex items-start gap-3 text-sm">
         <input data-field="agree" type="checkbox" checked={agree} onChange={(e) => { setAgree(e.target.checked); clear("agree") }} className="mt-0.5 size-5 shrink-0 accent-[var(--color-indigo)]" />
         <span>
           I agree that Quality Care may use these details to arrange this training, as described in the{" "}
@@ -231,7 +224,7 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
       <AnimatePresence>
         {status === "error" && (
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} role="alert" className="mt-6">
-            <div className="flex gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+            <div className="flex gap-3 rounded-sm border border-red-200 bg-red-50 p-4 text-sm text-red-900">
               <AlertCircle className="mt-0.5 size-5 shrink-0 text-red-600" aria-hidden />
               <p><strong>{serverError}</strong> You can also call <a href={site.phones[0].href} className="font-semibold underline">{site.phones[0].display}</a>.</p>
             </div>
@@ -239,7 +232,7 @@ export function EnrolForm({ classId, fee, placesLeft }: { classId: string; fee: 
         )}
       </AnimatePresence>
 
-      <button type="submit" disabled={status === "sending"} className="mt-8 flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-indigo text-lg font-semibold text-white shadow-[0_10px_24px_-10px_rgb(46_48_148/0.7)] transition-all hover:bg-indigo-600 active:scale-[0.99] disabled:cursor-wait disabled:opacity-80">
+      <button type="submit" disabled={status === "sending"} className="mt-8 flex min-h-14 w-full items-center justify-center gap-3 bg-sky-600 text-[0.82rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-indigo disabled:cursor-wait disabled:opacity-80">
         {status === "sending" && <Loader2 className="size-5 animate-spin" aria-hidden />}
         {status === "sending" ? "Sending…" : `Request ${count} place${count === 1 ? "" : "s"}`}
       </button>
@@ -258,7 +251,7 @@ function Step({ n, done, children }: { n: number; done?: boolean; children: Reac
 
 function input(invalid: boolean, small = false) {
   return cn(
-    "block w-full rounded-xl border bg-white px-3.5 text-ink transition-all placeholder:text-muted/70 focus:outline-none focus:ring-4",
+    "block w-full rounded-sm border bg-white px-3.5 text-ink transition-all placeholder:text-muted/70 focus:outline-none focus:ring-4",
     small ? "min-h-11 text-[0.95rem]" : "min-h-12",
     invalid ? "border-red-400 focus:ring-red-100" : "border-line focus:border-indigo focus:ring-lilac",
   )

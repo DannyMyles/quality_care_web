@@ -81,7 +81,7 @@ export function ContactForm() {
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            className="flex min-h-[30rem] flex-col items-center justify-center rounded-[1.75rem] bg-white p-8 text-center"
+            className="flex min-h-[30rem] flex-col items-center justify-center rounded-sm bg-white p-8 text-center"
             role="status"
           >
             <motion.span
@@ -104,7 +104,7 @@ export function ContactForm() {
                 setErrors({})
                 setStatus("idle")
               }}
-              className="mt-8 rounded-full border border-line px-6 py-3 font-semibold text-ink transition-colors hover:border-indigo hover:text-indigo"
+              className="mt-8 rounded-sm border border-line px-6 py-3 font-semibold text-ink transition-colors hover:border-indigo hover:text-indigo"
             >
               Send another enquiry
             </button>
@@ -147,7 +147,7 @@ export function ContactForm() {
             <AnimatePresence>
               {status === "error" && (
                 <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="sm:col-span-2" role="alert">
-                  <div className="flex gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+                  <div className="flex gap-3 rounded-sm border border-red-200 bg-red-50 p-4 text-sm text-red-900">
                     <AlertCircle className="mt-0.5 size-5 shrink-0 text-red-600" aria-hidden />
                     <p>
                       <strong>{serverError}</strong> You can also reach us directly on{" "}
@@ -164,12 +164,10 @@ export function ContactForm() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="group inline-flex min-h-13 shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-full bg-indigo py-1.5 pl-7 pr-1.5 font-semibold text-white shadow-[0_10px_24px_-10px_rgb(46_48_148/0.7)] transition-all hover:bg-indigo-600 active:scale-[0.98] disabled:cursor-wait disabled:opacity-80"
+                className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap bg-sky-600 px-7 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-indigo disabled:cursor-wait disabled:opacity-80"
               >
                 {status === "sending" ? "Sending…" : "Send enquiry"}
-                <span className="grid size-10 place-items-center rounded-full bg-white text-indigo">
-                  {status === "sending" ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Send className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />}
-                </span>
+                {status === "sending" ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Send className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />}
               </button>
             </div>
           </motion.form>
@@ -181,7 +179,7 @@ export function ContactForm() {
 
 function input(invalid: boolean) {
   return cn(
-    "block min-h-13 w-full rounded-2xl border bg-mist px-4 text-[1rem] text-ink placeholder:text-muted/70 transition-all focus:bg-white focus:outline-none focus:ring-4",
+    "block min-h-13 w-full rounded-sm border bg-mist px-4 text-[1rem] text-ink placeholder:text-muted/70 transition-all focus:bg-white focus:outline-none focus:ring-4",
     invalid ? "border-red-400 focus:border-red-500 focus:ring-red-100" : "border-line focus:border-indigo focus:ring-lilac",
   )
 }

@@ -1,19 +1,16 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
 import { notFound } from "next/navigation"
-import { Award, CalendarDays, Mail, Phone, Wallet } from "lucide-react"
 import { PageHero } from "@/components/page-hero"
 import { ButtonLink } from "@/components/button"
 import { Reveal } from "@/components/reveal"
-import { ServiceIcon } from "@/components/icons"
-import { ServiceTile } from "@/components/service-card"
 import { CtaBand } from "@/components/cta-band"
-import { UpcomingClasses } from "@/components/upcoming-classes"
+import { SectionHeading } from "@/components/section-heading"
+import { ClassList } from "@/components/class-list"
 import { getClasses, getCourses } from "@/lib/qc"
 import { dateRange, kes } from "@/lib/dates"
 import { certification, site } from "@/content/site"
-import { getService, groups, services, servicesIn } from "@/content/services"
+import { getService, groups, services } from "@/content/services"
 
 type Params = { params: Promise<{ slug: string }> }
 
@@ -40,7 +37,6 @@ export default async function ServicePage({ params }: Params) {
   const s = getService((await params).slug)
   if (!s) notFound()
   const group = groups[s.group]
-  const related = servicesIn(s.group).filter((x) => x.slug !== s.slug).slice(0, 3)
   const body = s.body ?? [s.summary]
   const enquire = `/contact-us/?course=${s.slug}#enquiry`
   // Live fee, CPD points and next date for courses that run on the Quality Care timetable.
@@ -71,6 +67,7 @@ export default async function ServicePage({ params }: Params) {
       : {}),
   }
 
+  const label = s.short && s.short.length <= 5 ? s.short : s.title
   return (
     <>
       <PageHero
@@ -78,124 +75,84 @@ export default async function ServicePage({ params }: Params) {
         title={
           <>
             {s.title}
-            {s.short && s.short.length <= 4 && <span className="text-indigo"> ({s.short})</span>}
+            {s.short && s.short.length <= 5 && <em className="text-sky-soft"> ({s.short})</em>}
           </>
         }
         text={s.summary}
         image={s.image}
-        imageAlt={s.imageAlt}
-        visual={
-          <div className="relative grid h-full min-h-[18rem] place-items-center overflow-hidden bg-gradient-to-br from-night via-indigo-600 to-indigo sm:min-h-[24rem]">
-            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgb(0_163_224/0.45),transparent_55%)]" />
-            <ServiceIcon name={s.icon} className="relative size-28 text-white/90 sm:size-36" />
-          </div>
-        }
-        crumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services/" }, { label: s.short ?? s.title }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Courses", href: "/services/" }, { label }]}
       >
-        {live ? <ButtonLink href={book}>See dates &amp; enrol</ButtonLink> : <ButtonLink href={enquire}>Enquire about this {s.group === "business" ? "service" : "course"}</ButtonLink>}
-        <ButtonLink href="/services/" variant="outline" arrow={false}>All services</ButtonLink>
+        <ButtonLink href={live ? book : enquire} variant="light">{live ? "See dates & enrol" : `Enquire about this ${s.group === "business" ? "service" : "course"}`}</ButtonLink>
+        <ButtonLink href="/services/" variant="outline-light" arrow={false}>All courses</ButtonLink>
       </PageHero>
 
-      <section className="container-page mt-20 sm:mt-24">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-8">
-            <Reveal>
-              <p className="eyebrow">About this {s.group === "business" ? "service" : "course"}</p>
-              <div className="mt-6 space-y-5 text-lg leading-relaxed">
-                {body.map((p, i) => (
-                  <p key={p} className={i === 0 ? "text-xl font-medium leading-relaxed text-ink sm:text-2xl" : undefined}>{p}</p>
-                ))}
-              </div>
-            </Reveal>
+      <section className="py-20 sm:py-24">
+        <div className="container-page grid gap-16 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="lg:col-span-7">
+            <p className="eyebrow">About this {s.group === "business" ? "service" : "course"}</p>
+            <p className="mt-6 font-serif text-[1.9rem] leading-snug text-ink sm:text-[2.2rem]">{body[0]}</p>
+            {body.slice(1).map((p) => (
+              <p key={p} className="mt-6 text-lg text-muted">{p}</p>
+            ))}
 
             {live && (
-              <Reveal className="mt-10 grid gap-3 sm:grid-cols-3">
-                <Fact icon={Wallet} label="Fee per person" value={kes(live.fee)} />
-                <Fact icon={Award} label="CPD points" value={String(live.cpd_points)} />
-                <Fact icon={CalendarDays} label="Next class" value={live.next_class ? dateRange(live.next_class, live.next_class) : "Dates coming soon"} />
-              </Reveal>
+              <dl className="mt-12 grid grid-cols-3 gap-6 border-y border-line py-8">
+                <div>
+                  <dt className="eyebrow">Fee per person</dt>
+                  <dd className="mt-2 text-2xl font-semibold tracking-tight text-ink">{kes(live.fee)}</dd>
+                </div>
+                <div>
+                  <dt className="eyebrow">CPD points</dt>
+                  <dd className="mt-2 text-2xl font-semibold tracking-tight text-ink">{live.cpd_points}</dd>
+                </div>
+                <div>
+                  <dt className="eyebrow">Next class</dt>
+                  <dd className="mt-2 text-2xl font-semibold tracking-tight text-ink">{live.next_class ? dateRange(live.next_class, live.next_class).replace(/^\w+, /, "") : "Soon"}</dd>
+                </div>
+              </dl>
             )}
 
             {s.aha && (
-              <Reveal className="mt-10 flex flex-col gap-6 rounded-[1.75rem] bg-white p-6 shadow-soft sm:flex-row sm:items-center sm:p-8">
-                <Image src={certification.badge} alt={certification.badgeAlt} width={512} height={512} className="size-24 shrink-0" />
-                <div>
-                  <h2 className="text-xl font-bold">Training to international standards</h2>
-                  <p className="mt-2 leading-relaxed">
-                    We are internationally certified to offer life-saving courses by the American Heart Association, and we currently use the American Heart Association 2020 guidelines for training.
-                  </p>
-                </div>
-              </Reveal>
+              <div className="mt-10 flex items-center gap-5">
+                <Image src={certification.badge} alt={certification.badgeAlt} width={512} height={512} className="size-16 shrink-0 rounded-full bg-white" />
+                <p className="text-muted">Trained to the American Heart Association 2020 guidelines by a team internationally certified by the <span className="text-ink">American Heart Association</span>.</p>
+              </div>
             )}
+          </Reveal>
 
-            <Reveal className="mt-10 rounded-[1.75rem] border border-line bg-white/60 p-6 sm:p-8">
-              <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-muted">Part of</h2>
-              <p className="mt-3 text-xl font-bold text-ink">{group.label}</p>
-              <p className="mt-1.5 leading-relaxed">{group.text}</p>
-              <Link href={`/services/#${group.anchor}`} className="mt-4 inline-block font-semibold text-indigo hover:underline">
-                See all {group.label.toLowerCase()} →
-              </Link>
-            </Reveal>
-          </div>
-
-          <aside className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28">
-              <Reveal className="rounded-[1.75rem] bg-night p-7 text-white shadow-lift">
-                <span className="grid size-12 place-items-center rounded-2xl bg-white/10 text-sky ring-1 ring-white/15">
-                  <ServiceIcon name={s.icon} className="size-6" />
-                </span>
-                <h2 className="mt-6 text-2xl font-bold leading-tight text-white">Interested in {s.short ?? s.title}?</h2>
-                <p className="mt-3 leading-relaxed text-white/75">
-                  {live
-                    ? "Pick a date on our Training Calendar and enrol yourself or your whole team online."
-                    : "Ask us about upcoming dates, duration and fees, or training for your whole team."}
-                </p>
-                <ButtonLink href={live ? book : enquire} variant="sky" className="mt-6 w-full justify-between">{live ? "See dates & enrol" : "Send an enquiry"}</ButtonLink>
-                <div className="mt-6 space-y-3 border-t border-white/10 pt-6 text-sm">
-                  {site.phones.map((p) => (
-                    <a key={p.href} href={p.href} className="flex items-center gap-3 font-semibold text-white hover:text-sky">
-                      <Phone className="size-4 text-sky" aria-hidden /> {p.display}
-                    </a>
-                  ))}
-                  <a href={`mailto:${site.emails[0]}?subject=${encodeURIComponent(`Enquiry: ${s.title}`)}`} className="flex items-center gap-3 break-all font-semibold text-white hover:text-sky">
-                    <Mail className="size-4 shrink-0 text-sky" aria-hidden /> {site.emails[0]}
-                  </a>
-                </div>
-              </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-4 lg:col-start-9">
+            <div className="border-t-2 border-sky pt-6 lg:sticky lg:top-28">
+              <h2 className="text-3xl">Interested in {label}?</h2>
+              <p className="mt-3 text-muted">
+                {live ? "Pick a date on our Training Calendar and enrol yourself or your whole team online." : "Ask us about upcoming dates, duration and fees, or training for your whole team."}
+              </p>
+              <ButtonLink href={live ? book : enquire} className="mt-6 w-full">{live ? "See dates & enrol" : "Send an enquiry"}</ButtonLink>
+              <ul className="mt-6 space-y-1.5 text-ink">
+                {site.phones.map((p) => (
+                  <li key={p.href}><a href={p.href} className="hover:text-indigo">{p.display}</a></li>
+                ))}
+                <li><a href={`mailto:${site.emails[0]}?subject=${encodeURIComponent(`Enquiry: ${s.title}`)}`} className="[overflow-wrap:anywhere] hover:text-indigo">{site.emails[0]}</a></li>
+              </ul>
             </div>
-          </aside>
+          </Reveal>
         </div>
       </section>
 
-      {s.code && <UpcomingClasses course={s.code} limit={3} eyebrow="Book a place" title={`Upcoming ${s.short ?? s.title} classes`} />}
-
-      {related.length > 0 && (
-        <section className="container-page mt-24" aria-labelledby="related-title">
-          <Reveal>
-            <h2 id="related-title" className="display text-3xl sm:text-4xl">Related {s.group === "business" ? "services" : "courses"}</h2>
-          </Reveal>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {related.map((r, i) => (
-              <Reveal key={r.slug} delay={i * 0.06}>
-                <ServiceTile service={r} />
-              </Reveal>
-            ))}
+      {upcoming.length > 0 && (
+        <section className="pb-20 sm:pb-24" aria-labelledby="upcoming-title">
+          <div className="container-page">
+            <Reveal>
+              <SectionHeading eyebrow="Book a place" title={<span id="upcoming-title">Upcoming <em>{label}</em> classes</span>} />
+            </Reveal>
+            <div className="mt-12">
+              <ClassList classes={upcoming.slice(0, 4)} />
+            </div>
           </div>
         </section>
       )}
 
-      <CtaBand title={`Book ${s.short ?? s.title} training.`} course={s.slug} />
+      <CtaBand title={`Book ${label} training.`} course={s.slug} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
-  )
-}
-
-function Fact({ icon: Icon, label, value }: { icon: React.ElementType; label: string; value: string }) {
-  return (
-    <div className="rounded-2xl bg-white p-5 shadow-soft">
-      <Icon className="size-5 text-sky-600" aria-hidden />
-      <p className="mt-3 text-sm text-muted">{label}</p>
-      <p className="mt-0.5 text-xl font-bold text-ink">{value}</p>
-    </div>
   )
 }

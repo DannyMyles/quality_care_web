@@ -11,7 +11,7 @@ export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; cl
         alt=""
         width={512}
         height={512}
-        className={cn("size-10 shrink-0 sm:size-11", tone === "light" && "rounded-xl bg-white p-1")}
+        className={cn("size-10 shrink-0 sm:size-11", tone === "light" && "rounded-sm bg-white p-1")}
         priority
       />
       <Image

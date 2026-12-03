@@ -53,7 +53,7 @@ export function WhatsAppWidget({ number }: { number: string }) {
   const link = (text: string) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`
 
   return (
-    <aside aria-label="WhatsApp chat" ref={panelRef} className="wa-widget fixed bottom-[6.25rem] right-4 z-40 flex flex-col items-end md:bottom-6 md:right-6">
+    <aside aria-label="WhatsApp chat" ref={panelRef} className="wa-widget fixed bottom-4 right-4 z-40 flex flex-col items-end md:bottom-6 md:right-6">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -65,7 +65,7 @@ export function WhatsAppWidget({ number }: { number: string }) {
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
             style={{ transformOrigin: "bottom right" }}
-            className="mb-3 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-[1.5rem] bg-white shadow-lift ring-1 ring-black/5"
+            className="mb-3 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-sm bg-white shadow-lift ring-1 ring-black/5"
           >
             <div className="flex items-center gap-3 bg-[#075e54] px-5 py-4 text-white">
               <Image src="/images/brand/quality-care-mark.png" alt="" width={512} height={512} className="size-11 rounded-full bg-white p-1" />
@@ -78,7 +78,7 @@ export function WhatsAppWidget({ number }: { number: string }) {
               </button>
             </div>
             <div className="bg-[#efeae2] px-4 py-4">
-              <p className="max-w-[85%] rounded-2xl rounded-tl-md bg-white px-4 py-3 text-[0.95rem] leading-relaxed text-ink shadow-sm">
+              <p className="max-w-[85%] rounded-sm rounded-tl-none bg-white px-4 py-3 text-[0.95rem] leading-relaxed text-ink shadow-sm">
                 Hello! 👋 How can we help you{course ? ` with ${course}` : ""}? Pick an option and we&apos;ll carry on in WhatsApp.
               </p>
             </div>

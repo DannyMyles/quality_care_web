@@ -1,64 +1,59 @@
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { cn } from "./cn"
 
-type Variant = "primary" | "light" | "outline" | "outline-light" | "sky"
+type Variant = "primary" | "light" | "outline" | "outline-light" | "sky" | "text"
 
-const styles: Record<Variant, { base: string; dot: string }> = {
-  primary: { base: "bg-indigo text-white hover:bg-indigo-600 shadow-[0_10px_24px_-10px_rgb(46_48_148/0.7)]", dot: "bg-white text-indigo" },
-  sky: { base: "bg-sky-600 text-white hover:bg-[#00688f] shadow-[0_10px_24px_-10px_rgb(0_163_224/0.7)]", dot: "bg-white text-sky-600" },
-  light: { base: "bg-white text-ink hover:bg-ice", dot: "bg-indigo text-white" },
-  outline: { base: "border border-ink/15 bg-white/60 text-ink hover:border-indigo hover:text-indigo", dot: "bg-lilac text-indigo" },
-  "outline-light": { base: "border border-white/30 text-white hover:bg-white/10", dot: "bg-white/15 text-white" },
+const styles: Record<Variant, string> = {
+  primary: "bg-sky-600 text-white hover:bg-indigo",
+  sky: "bg-sky-600 text-white hover:bg-[#00688f]",
+  light: "bg-white text-ink hover:bg-paper",
+  outline: "border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-white",
+  "outline-light": "border border-white/50 text-white hover:border-white hover:bg-white hover:text-ink",
+  text: "px-0! min-h-0! text-ink underline decoration-sky/60 underline-offset-[6px] hover:decoration-ink",
 }
 
 type Props = {
   href: string
   children: React.ReactNode
   variant?: Variant
+  /** A small arrow after the label (default on). */
   arrow?: boolean
   className?: string
   external?: boolean
 } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href">
 
-/** Pill button with an optional circular arrow that nudges on hover. */
+/** Square, letter-spaced button. Links to other sites, phones and email open as plain links. */
 export function ButtonLink({ href, children, variant = "primary", arrow = true, className, external, ...rest }: Props) {
-  const s = styles[variant]
   const cls = cn(
-    "group/btn inline-flex min-h-12 items-center gap-3 rounded-full py-1.5 text-[0.95rem] font-semibold transition-all duration-300 active:scale-[0.98]",
-    arrow ? "pl-6 pr-1.5" : "px-6",
-    s.base,
+    "group/btn inline-flex min-h-12 items-center justify-center gap-2.5 px-7 text-[0.78rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-300",
+    styles[variant],
     className,
   )
+  const Icon = /^https?:/.test(href) || external ? ArrowUpRight : ArrowRight
   const inner = (
     <>
       <span>{children}</span>
-      {arrow && (
-        <span className={cn("grid size-9 place-items-center rounded-full transition-transform duration-300 group-hover/btn:rotate-45", s.dot)}>
-          <ArrowUpRight className="size-4" aria-hidden />
-        </span>
-      )}
+      {arrow && <Icon className="size-4 shrink-0 transition-transform duration-300 group-hover/btn:translate-x-0.5" aria-hidden />}
     </>
   )
   const isPlain = external || /^(tel:|mailto:|https?:)/.test(href)
   return isPlain ? (
-    <a href={href} className={cls} {...rest}>{inner}</a>
+    <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...rest}>
+      {inner}
+    </a>
   ) : (
-    <Link href={href} className={cls} {...rest}>{inner}</Link>
+    <Link href={href} className={cls} {...rest}>
+      {inner}
+    </Link>
   )
 }
 
-/** Small round arrow used at the corner of cards. */
+/** Small arrow at the corner of linked cards. */
 export function ArrowDot({ className }: { className?: string }) {
   return (
-    <span
-      aria-hidden
-      className={cn(
-        "grid size-11 shrink-0 place-items-center rounded-full transition-all duration-300 group-hover:rotate-45",
-        className ?? "bg-white text-ink group-hover:bg-indigo group-hover:text-white",
-      )}
-    >
-      <ArrowUpRight className="size-[18px]" />
+    <span aria-hidden className={cn("grid size-10 shrink-0 place-items-center transition-transform duration-500 group-hover:translate-x-1", className ?? "text-sky-600")}>
+      <ArrowRight className="size-5" strokeWidth={1.5} />
     </span>
   )
 }

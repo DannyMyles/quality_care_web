@@ -44,7 +44,7 @@ export function GalleryGrid() {
                 lastTrigger.current = e.currentTarget
                 setOpen(i)
               }}
-              className="group relative block w-full overflow-hidden rounded-[1.5rem] bg-night"
+              className="group relative block w-full overflow-hidden rounded-sm bg-line"
               aria-label={`View larger: ${p.alt}`}
             >
               {/* The button's label already describes the photo, so the image itself stays silent. */}
@@ -57,7 +57,7 @@ export function GalleryGrid() {
                 className="h-auto w-full transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
               />
               <span className="absolute inset-0 bg-gradient-to-t from-night/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-              <span className="glass-dark absolute bottom-3 left-3 right-3 flex translate-y-2 items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left text-sm font-medium text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+              <span className="glass-dark absolute bottom-3 left-3 right-3 flex translate-y-2 items-center justify-between gap-3 rounded-sm px-4 py-3 text-left text-sm font-medium text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
                 {p.alt}
                 <Expand className="size-4 shrink-0" aria-hidden />
               </span>

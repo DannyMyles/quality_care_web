@@ -144,17 +144,8 @@ export type NavItem = { label: string; href: string; children?: { label: string;
 
 /** The logo links home, so the menu has no "Home" item. */
 export const nav: NavItem[] = [
-  {
-    label: "About Us",
-    href: "/about-us/",
-    children: [
-      { label: "Who we are", href: "/about-us/", note: "Our story, approach and values" },
-      { label: "The Team", href: "/about-us/#team", note: "Meet our instructors" },
-      { label: "Gallery", href: "/gallery/", note: "Photos from our training" },
-      { label: "FAQ", href: "/faq/", note: "Answers to common questions" },
-    ],
-  },
-  { label: "Services", href: "/services/" },
+  { label: "About", href: "/about-us/" },
+  { label: "Courses", href: "/services/" },
   { label: "Training Calendar", href: "/calendar/" },
-  { label: "Contact Us", href: "/contact-us/" },
+  { label: "Contact", href: "/contact-us/" },
 ]

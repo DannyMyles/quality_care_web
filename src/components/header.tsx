@@ -4,292 +4,142 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react"
+import { Menu, Phone, X } from "lucide-react"
 import { Logo } from "./logo"
-import { ButtonLink } from "./button"
-import { ServiceIcon } from "./icons"
 import { cn } from "./cn"
 import { nav, site } from "@/content/site"
-import { groupOrder, groups, servicesIn } from "@/content/services"
 
-type MenuId = "About Us" | "Services" | null
+/** Pages that open on a dark photograph band, so the header can start transparent with light text. */
+const HERO_PAGES = [/^\/$/, /^\/about-us\/$/, /^\/services\//, /^\/contact-us\/$/, /^\/calendar\/$/, /^\/faq\/$/, /^\/gallery\/$/, /^\/(privacy-policy|terms-of-use|cookie-policy)\/$/]
 
 export function Header() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState<MenuId>(null)
-  const [mobile, setMobile] = useState(false)
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [open, setOpen] = useState(false)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const overHero = HERO_PAGES.some((re) => re.test(pathname))
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  // Close menus whenever the route changes.
-  useEffect(() => {
-    setOpen(null)
-    setMobile(false)
-  }, [pathname])
+  // Close the menu after navigating.
+  useEffect(() => setOpen(false), [pathname])
 
   useEffect(() => {
+    if (!open) return
+    const previous = document.documentElement.style.overflow
+    document.documentElement.style.overflow = "hidden"
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setOpen(null)
-        setMobile(false)
+        setOpen(false)
+        toggleRef.current?.focus()
       }
     }
     window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [])
+    return () => {
+      document.documentElement.style.overflow = previous
+      window.removeEventListener("keydown", onKey)
+    }
+  }, [open])
 
-  useEffect(() => {
-    document.documentElement.style.overflow = mobile ? "hidden" : ""
-  }, [mobile])
-
-  const enter = (id: MenuId) => {
-    if (closeTimer.current) clearTimeout(closeTimer.current)
-    setOpen(id)
-  }
-  const leave = () => {
-    closeTimer.current = setTimeout(() => setOpen(null), 140)
-  }
-
-  const isActive = (href: string) => {
-    if (href === "/") return pathname === "/"
-    if (href === "/about-us/") return ["/about-us/", "/gallery/", "/faq/"].some((p) => pathname.startsWith(p))
-    return pathname.startsWith(href.replace(/#.*$/, ""))
-  }
+  const solid = (scrolled || !overHero) && !open
+  // White text only over a photo banner; the open mobile menu is light, so it needs dark text.
+  const light = !solid && !open
+  const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href))
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-4">
-      <div className="container-page">
-        <div
-          className={cn(
-            "relative flex h-16 items-center justify-between rounded-full border pl-4 pr-2 transition-all duration-500 sm:h-[4.5rem] sm:pl-6",
-            scrolled || mobile
-              ? "border-white/70 bg-white/85 shadow-soft backdrop-blur-xl"
-              : "border-transparent bg-white/60 backdrop-blur-md",
-          )}
-        >
-          <Logo />
-
-          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-            {nav.map((item) => {
-              const menu: MenuId = item.label === "About Us" ? "About Us" : item.label === "Services" ? "Services" : null
-              const active = isActive(item.href)
-              if (!menu) {
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "rounded-full px-4 py-2.5 text-[0.95rem] font-medium transition-colors",
-                      active ? "bg-lilac text-indigo" : "text-ink/80 hover:bg-lilac/70 hover:text-ink",
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                )
-              }
-              return (
-                <div key={item.href} className="relative" onMouseEnter={() => enter(menu)} onMouseLeave={leave}>
-                  <div className={cn("flex items-center rounded-full transition-colors", active ? "bg-lilac" : "hover:bg-lilac/70")}>
-                    <Link
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      className={cn("py-2.5 pl-4 pr-1 text-[0.95rem] font-medium", active ? "text-indigo" : "text-ink/80")}
-                    >
-                      {item.label}
-                    </Link>
-                    <button
-                      type="button"
-                      aria-expanded={open === menu}
-                      aria-label={`Show ${item.label} menu`}
-                      onClick={() => setOpen(open === menu ? null : menu)}
-                      className="grid size-9 place-items-center rounded-full text-ink/60"
-                    >
-                      <ChevronDown className={cn("size-4 transition-transform duration-300", open === menu && "rotate-180")} />
-                    </button>
-                  </div>
-
-                  <AnimatePresence>
-                    {open === "About Us" && menu === "About Us" && (
-                      <Dropdown className="left-0 w-72">
-                        {item.children!.map((c) => (
-                          <Link key={c.href} href={c.href} className="block rounded-2xl p-3.5 transition-colors hover:bg-mist">
-                            <span className="block font-semibold text-ink">{c.label}</span>
-                            <span className="mt-0.5 block text-sm text-muted">{c.note}</span>
-                          </Link>
-                        ))}
-                      </Dropdown>
-                    )}
-                    {open === "Services" && menu === "Services" && <ServicesMenu />}
-                  </AnimatePresence>
-                </div>
-              )
-            })}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <a
-              href={site.phones[0].href}
-              className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-ink transition-colors hover:text-indigo xl:flex"
-            >
-              <span className="grid size-9 place-items-center rounded-full bg-ice text-sky-600">
-                <Phone className="size-4" aria-hidden />
-              </span>
-              {site.phones[0].display}
-            </a>
-            <div className="hidden sm:block">
-              <ButtonLink href="/calendar/">Book a class</ButtonLink>
-            </div>
-            <button
-              type="button"
-              onClick={() => setMobile((m) => !m)}
-              aria-expanded={mobile}
-              aria-controls="mobile-menu"
-              aria-label={mobile ? "Close menu" : "Open menu"}
-              className="grid size-12 place-items-center rounded-full bg-ink text-white transition-transform active:scale-95 lg:hidden"
-            >
-              {mobile ? <X className="size-5" /> : <Menu className="size-5" />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <AnimatePresence>{mobile && <MobileMenu isActive={isActive} />}</AnimatePresence>
-    </header>
-  )
-}
-
-function Dropdown({ children, className }: { children: React.ReactNode; className?: string }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 8, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 6, scale: 0.98 }}
-      transition={{ duration: 0.2, ease: "easeOut" }}
-      className={cn("absolute top-full pt-3", className)}
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500",
+        solid ? "bg-mist/92 shadow-[0_1px_0_var(--color-line)] backdrop-blur-md" : open ? "bg-transparent" : "bg-gradient-to-b from-indigo/95 via-indigo/60 to-transparent",
+      )}
     >
-      <div className="rounded-3xl border border-line bg-white p-2 shadow-lift">{children}</div>
-    </motion.div>
-  )
-}
+      <div className={cn("container-page flex items-center justify-between transition-[height] duration-500", solid ? "h-18" : "h-22")}>
+        <Logo tone={light ? "light" : "dark"} className="relative z-10" />
 
-function ServicesMenu() {
-  return (
-    <Dropdown className="left-1/2 w-[min(64rem,calc(100vw-3rem))] -translate-x-1/2">
-      <div className="grid grid-cols-4 gap-2 p-2">
-        {groupOrder.map((g) => (
-          <div key={g} className="rounded-2xl p-3">
-            <Link
-              href={`/services/#${groups[g].anchor}`}
-              className="text-xs font-bold uppercase tracking-[0.12em] text-muted hover:text-indigo"
-            >
-              {groups[g].label}
-            </Link>
-            <ul className="mt-3 space-y-0.5">
-              {servicesIn(g).map((s) => (
-                <li key={s.slug}>
-                  <Link
-                    href={`/services/${s.slug}/`}
-                    className="group flex items-center gap-3 rounded-xl px-2 py-2 text-[0.92rem] font-medium text-ink transition-colors hover:bg-mist"
-                  >
-                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-ice text-sky-600 transition-colors group-hover:bg-indigo group-hover:text-white">
-                      <ServiceIcon name={s.icon} className="size-4" />
-                    </span>
-                    <span className="leading-snug">{s.short && s.short.length <= 4 ? `${s.title} (${s.short})` : s.title}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <div className="mt-1 flex items-center justify-between gap-4 rounded-2xl bg-mist px-5 py-4">
-        <p className="text-sm text-slate">
-          Not sure which course fits your team? <span className="font-semibold text-ink">Tell us what you need.</span>
-        </p>
-        <Link href="/services/" className="text-sm font-semibold text-indigo hover:underline">
-          View all services →
-        </Link>
-      </div>
-    </Dropdown>
-  )
-}
-
-function MobileMenu({ isActive }: { isActive: (href: string) => boolean }) {
-  return (
-    <motion.div
-      id="mobile-menu"
-      initial={{ opacity: 0, y: -12 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -12 }}
-      transition={{ duration: 0.25, ease: "easeOut" }}
-      className="container-page mt-2 lg:hidden"
-    >
-      <div className="max-h-[calc(100dvh-6.5rem)] overflow-y-auto rounded-[1.75rem] border border-white/70 bg-white p-3 shadow-lift">
-        <nav aria-label="Mobile" className="flex flex-col">
+        <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
           {nav.map((item) => (
-            <div key={item.href}>
-              {item.label === "Services" ? (
-                <details className="group" open={isActive("/services/")}>
-                  <summary className="flex cursor-pointer list-none items-center justify-between rounded-2xl px-4 py-3.5 text-lg font-semibold text-ink">
-                    Services
-                    <ChevronDown className="size-5 text-muted transition-transform group-open:rotate-180" />
-                  </summary>
-                  <div className="space-y-4 px-2 pb-3">
-                    <Link href="/services/" className="block rounded-xl bg-mist px-3 py-2.5 text-sm font-semibold text-indigo">
-                      All services
-                    </Link>
-                    {groupOrder.map((g) => (
-                      <div key={g}>
-                        <p className="px-3 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-muted">{groups[g].label}</p>
-                        <div className="mt-1 grid grid-cols-1 gap-0.5 min-[420px]:grid-cols-2">
-                          {servicesIn(g).map((s) => (
-                            <Link key={s.slug} href={`/services/${s.slug}/`} className="rounded-xl px-3 py-2 text-[0.95rem] text-ink hover:bg-mist">
-                              {s.short && s.short.length > 4 ? s.short : s.title}
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </details>
-              ) : (
-                <>
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={cn(
+                "relative py-2 text-[0.76rem] font-semibold uppercase tracking-[0.2em] transition-colors",
+                light ? "text-white/85 hover:text-white" : "text-slate hover:text-ink",
+                "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-500",
+                isActive(item.href) ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100",
+              )}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link
+            href="/calendar/"
+            className={cn(
+              "inline-flex h-11 items-center px-5 text-[0.74rem] font-semibold uppercase tracking-[0.18em] transition-colors duration-300",
+              light ? "border border-white/50 text-white hover:bg-white hover:text-ink" : "bg-sky-600 text-white hover:bg-indigo",
+            )}
+          >
+            Book a class
+          </Link>
+        </nav>
+
+        <button
+          ref={toggleRef}
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          className={cn("relative z-10 -mr-2 grid size-12 place-items-center lg:hidden", light ? "text-white" : "text-ink")}
+        >
+          {open ? <X className="size-6" strokeWidth={1.5} /> : <Menu className="size-6" strokeWidth={1.5} />}
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+            className="fixed inset-0 flex flex-col overflow-y-auto bg-mist px-6 pb-10 pt-28 lg:hidden"
+          >
+            <nav aria-label="Mobile" className="flex flex-col">
+              {[{ href: "/", label: "Home" }, ...nav].map((item, i) => (
+                <motion.div
+                  key={item.href}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.06 * i + 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                >
                   <Link
                     href={item.href}
-                    className={cn("block rounded-2xl px-4 py-3.5 text-lg font-semibold", isActive(item.href) && item.href !== "/" ? "text-indigo" : "text-ink")}
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className="block border-b border-line py-4 font-serif text-4xl text-ink aria-[current=page]:italic aria-[current=page]:text-sky-600"
                   >
                     {item.label}
                   </Link>
-                  {item.children?.slice(1).map((c) => (
-                    <Link key={c.href} href={c.href} className="-mt-1 block px-4 py-1.5 pl-8 text-[0.95rem] text-muted">
-                      {c.label}
-                    </Link>
-                  ))}
-                </>
-              )}
+                </motion.div>
+              ))}
+            </nav>
+            <div className="mt-auto space-y-3 pt-10">
+              <Link href="/calendar/" className="flex min-h-13 items-center justify-center bg-sky-600 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-white">
+                Book a class
+              </Link>
+              <a href={site.phones[0].href} className="flex min-h-13 items-center justify-center gap-2.5 border border-ink/25 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-ink">
+                <Phone className="size-4" aria-hidden /> {site.phones[0].display}
+              </a>
             </div>
-          ))}
-        </nav>
-        <div className="mt-2 grid gap-2 border-t border-line pt-3">
-          <ButtonLink href="/calendar/" className="justify-between">Book a class</ButtonLink>
-          <div className="grid grid-cols-2 gap-2">
-            <a href={site.phones[0].href} className="flex items-center justify-center gap-2 rounded-full bg-ice px-4 py-3 text-sm font-semibold text-ink">
-              <Phone className="size-4 text-sky-600" aria-hidden /> Call us
-            </a>
-            <a href={`mailto:${site.emails[0]}`} className="flex items-center justify-center gap-2 rounded-full bg-lilac px-4 py-3 text-sm font-semibold text-ink">
-              <Mail className="size-4 text-indigo" aria-hidden /> Email us
-            </a>
-          </div>
-        </div>
-      </div>
-    </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   )
 }

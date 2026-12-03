@@ -1,6 +1,5 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ChevronRight } from "lucide-react"
 
 type Props = {
   eyebrow: string
@@ -8,50 +7,46 @@ type Props = {
   text?: React.ReactNode
   image?: string
   imageAlt?: string
-  /** Replaces the photograph when a service has no genuine photo of its own. */
+  /** CSS object-position, to keep the important part of the photograph in frame. */
+  focus?: string
+  /** Kept for pages that pass one; a page without a photograph gets the plain navy band. */
   visual?: React.ReactNode
-  crumbs: { label: string; href?: string }[]
+  crumbs?: { label: string; href?: string }[]
   children?: React.ReactNode
   aside?: React.ReactNode
 }
 
-/** Inner-page hero: text on a soft panel, photograph inset with rounded corners. */
-export function PageHero({ eyebrow, title, text, image, imageAlt = "", visual, crumbs, children, aside }: Props) {
+/** Opening band for inner pages: a full-width photograph under a navy wash, with the page title. */
+export function PageHero({ eyebrow, title, text, image, focus = "50% 40%", crumbs, children, aside }: Props) {
   return (
-    <section className="container-page pt-24 sm:pt-28">
-      <div className="relative overflow-hidden rounded-[2rem] bg-white shadow-soft">
-        <div className="grid lg:grid-cols-12">
-          <div className="relative z-10 flex flex-col justify-center px-6 py-12 sm:px-10 sm:py-14 lg:col-span-6 lg:py-20 lg:pl-14">
-            <nav aria-label="Breadcrumb">
-              <ol className="flex flex-wrap items-center gap-1 text-sm text-muted">
+    <section className="relative isolate flex min-h-[46svh] items-end overflow-hidden bg-indigo pb-12 pt-32 sm:min-h-[50svh] sm:pb-16">
+      {image ? (
+        <>
+          <Image src={image} alt="" fill priority sizes="100vw" className="-z-20 animate-kenburns object-cover" style={{ objectPosition: focus }} />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-indigo/95 via-indigo/70 to-indigo/55" />
+        </>
+      ) : (
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_80%_0%,rgb(0_163_224/0.45),transparent),radial-gradient(50%_50%_at_0%_100%,rgb(0_114_158/0.5),transparent)]" />
+      )}
+      <div className="container-page">
+        <div className="max-w-3xl">
+          {crumbs && crumbs.length > 1 && (
+            <nav aria-label="Breadcrumb" className="mb-6 animate-rise">
+              <ol className="flex flex-wrap items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-white/60">
                 {crumbs.map((c, i) => (
-                  <li key={c.label} className="flex items-center gap-1">
-                    {i > 0 && <ChevronRight className="size-3.5" aria-hidden />}
-                    {c.href ? <Link href={c.href} className="hover:text-indigo">{c.label}</Link> : <span aria-current="page" className="text-ink">{c.label}</span>}
+                  <li key={c.label} className="flex items-center gap-2">
+                    {i > 0 && <span aria-hidden>/</span>}
+                    {c.href ? <Link href={c.href} className="hover:text-white">{c.label}</Link> : <span aria-current="page" className="text-white/85">{c.label}</span>}
                   </li>
                 ))}
               </ol>
             </nav>
-            <div className="animate-rise">
-              <p className="eyebrow mt-8">{eyebrow}</p>
-              <h1 className="display mt-4 text-[2.4rem] sm:text-5xl lg:text-[3.6rem]">{title}</h1>
-              {text && <p className="mt-6 max-w-xl text-lg leading-relaxed">{text}</p>}
-              {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
-            </div>
-          </div>
-          <div className="relative min-h-[18rem] p-3 sm:min-h-[24rem] lg:col-span-6 lg:p-4">
-            <div className="relative h-full min-h-[18rem] overflow-hidden rounded-[1.5rem] sm:min-h-[24rem]">
-              {image ? (
-                <>
-                  <Image src={image} alt={imageAlt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-night/45 via-transparent to-transparent" />
-                </>
-              ) : (
-                visual
-              )}
-              {aside && <div className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6">{aside}</div>}
-            </div>
-          </div>
+          )}
+          <p className="eyebrow animate-rise text-sky-soft">{eyebrow}</p>
+          <h1 className="mt-5 animate-rise text-5xl text-white [animation-delay:120ms] sm:text-6xl lg:text-7xl">{title}</h1>
+          {text && <p className="mt-6 max-w-2xl animate-rise text-lg text-white/80 [animation-delay:240ms]">{text}</p>}
+          {children && <div className="mt-9 flex animate-rise flex-col gap-3 [animation-delay:360ms] sm:flex-row sm:flex-wrap">{children}</div>}
+          {aside && <div className="mt-6 animate-rise [animation-delay:420ms]">{aside}</div>}
         </div>
       </div>
     </section>

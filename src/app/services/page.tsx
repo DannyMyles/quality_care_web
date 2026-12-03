@@ -1,94 +1,83 @@
 import type { Metadata } from "next"
-import Image from "next/image"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 import { PageHero } from "@/components/page-hero"
-import { ButtonLink } from "@/components/button"
 import { Reveal } from "@/components/reveal"
 import { SectionHeading } from "@/components/section-heading"
-import { ServicePhotoCard, ServiceTile } from "@/components/service-card"
 import { CtaBand } from "@/components/cta-band"
-import { groupOrder, groups, servicesIn } from "@/content/services"
+import { groups, servicesIn, type Service } from "@/content/services"
+import { getCourses, type LiveCourse } from "@/lib/qc"
+import { kes } from "@/lib/dates"
 
 export const metadata: Metadata = {
-  title: "Services & Courses",
+  title: "Courses",
   description:
-    "Emergency Care Training, Basic Life Support (BLS), Advanced Cardiac Life Support (ACLS), Pediatric Advanced Life Support (PALS), First Aid, Fire and Safety, ISO standards, audits, customer care and compliance training.",
+    "Basic Life Support (BLS), Advanced Cardiovascular Life Support (ACLS), Paediatric Advanced Life Support (PALS), First Aid, Fire and Safety, POCUS, ICU, PHTLS, Clinical ECG, and ISO, audit, safety and compliance training for organisations.",
   alternates: { canonical: "/services/" },
 }
 
-export default function ServicesPage() {
+export const revalidate = 300
+
+export default async function CoursesPage() {
+  const courses = await getCourses()
+  // Most-asked-for first, then the rest of the clinical courses, then what every course builds on.
+  const first = ["basic-life-support", "advanced-cardiac-life-support", "pediatric-advanced-life-support", "first-aid"]
+  const all = [...servicesIn("corporate"), ...servicesIn("providers"), ...servicesIn("core")]
+  const clinical = [...first.map((slug) => all.find((x) => x.slug === slug)!), ...all.filter((x) => !first.includes(x.slug))]
   return (
     <>
       <PageHero
-        eyebrow="Services"
-        title={<>Courses for health care providers, <span className="text-indigo">workplaces and organisations.</span></>}
-        text="Emergency care short courses, advanced life support for clinicians, and training that helps your business meet ISO, safety and compliance standards."
-        image="/images/training-cpr-practice.jpg"
-        imageAlt="Participants practising chest compressions on CPR manikins"
-        crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
-      >
-        <ButtonLink href="/contact-us/#enquiry">Enquire about a course</ButtonLink>
-      </PageHero>
+        eyebrow="Courses"
+        title={<>Courses &amp; <em className="text-sky-soft">services</em></>}
+        image="/images/training-resuscitation-drill.jpg"
+        crumbs={[{ label: "Home", href: "/" }, { label: "Courses" }]}
+      />
 
-      {/* Section jump links */}
-      <nav aria-label="Service groups" className="sticky top-[5.25rem] z-30 mt-8 sm:top-24">
-        <div className="container-page">
-          <ul className="mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full border border-white bg-white/85 p-1.5 shadow-soft backdrop-blur-xl [scrollbar-width:none]">
-            {groupOrder.map((g) => (
-              <li key={g} className="shrink-0">
-                <a href={`#${groups[g].anchor}`} className="block rounded-full px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-lilac hover:text-indigo">
-                  {groups[g].label.replace(" Training", "").replace("Key Services for ", "")}
-                </a>
-              </li>
-            ))}
-          </ul>
+      <section id={groups.providers.anchor} className="scroll-mt-24 py-24 sm:py-28">
+        <div className="container-page grid gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <SectionHeading eyebrow="Training" title={<>Life-saving <em>courses</em></>} />
+          </Reveal>
+          <Rows items={clinical} courses={courses} className="lg:col-span-8" />
         </div>
-      </nav>
+      </section>
 
-      {groupOrder.map((g, gi) => {
-        const items = servicesIn(g)
-        const group = groups[g]
-        const photo = g !== "business"
+      <section id={groups.business.anchor} className="scroll-mt-24 border-t border-line py-24 sm:py-28">
+        <span id={groups.corporate.anchor} />
+        <span id={groups.core.anchor} />
+        <div className="container-page grid gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <SectionHeading eyebrow="For organisations" title={<>Level up your <em>business</em></>} />
+          </Reveal>
+          <Rows items={servicesIn("business")} courses={courses} className="lg:col-span-8" />
+        </div>
+      </section>
+
+      <CtaBand title="Not sure which course is right for you?" text="Tell us who you are training and we'll recommend the right course." />
+    </>
+  )
+}
+
+function Rows({ items, courses, className }: { items: Service[]; courses: LiveCourse[] | null; className?: string }) {
+  return (
+    <ul className={`divide-y divide-line border-y border-line ${className ?? ""}`}>
+      {items.map((s) => {
+        const live = s.code ? courses?.find((c) => c.code === s.code) : undefined
         return (
-          <section key={g} id={group.anchor} className="container-page mt-20 scroll-mt-44 sm:mt-24" aria-labelledby={`${g}-title`}>
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-              <Reveal>
-                <SectionHeading
-                  eyebrow={`0${gi + 1}`}
-                  title={<span id={`${g}-title`}>{group.label}</span>}
-                  text={group.text}
-                />
-              </Reveal>
-            </div>
-            <div className={`mt-10 grid gap-4 ${items.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : !photo ? "sm:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-3"}`}>
-              {!photo && (
-                <Reveal className="relative isolate flex min-h-[16rem] flex-col justify-between overflow-hidden rounded-[1.5rem] bg-night p-7 text-white">
-                  <Image src="/images/training-workplace-session.jpg" alt="" fill sizes="(min-width: 1024px) 30vw, 100vw" className="-z-20 object-cover opacity-30" />
-                  <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-br from-night via-night/85 to-indigo/60" />
-                  <p className="eyebrow text-sky before:bg-white">For organisations</p>
-                  <div>
-                    <p className="text-2xl font-bold leading-tight text-white">Level up your business.</p>
-                    <p className="mt-2 text-white/75">Find training on ISO competence and audit assessments.</p>
-                  </div>
-                </Reveal>
-              )}
-              {items.map((s, i) => (
-                <Reveal key={s.slug} delay={i * 0.06}>
-                  {photo && s.image ? (
-                    <ServicePhotoCard service={s} className="h-full" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" />
-                  ) : (
-                    <ServiceTile service={s} />
-                  )}
-                </Reveal>
-              ))}
-            </div>
-          </section>
+          <li key={s.slug}>
+            <Link href={`/services/${s.slug}/`} className="group flex items-center justify-between gap-6 py-5">
+              <span className="font-serif text-2xl text-ink sm:text-[1.7rem]">
+                {s.title}
+                {s.short && s.short.length <= 5 && <span className="text-muted"> · {s.short}</span>}
+              </span>
+              <span className="flex shrink-0 items-center gap-4">
+                {live && <span className="hidden text-sm text-muted sm:inline">{kes(live.fee)} · {live.cpd_points} CPD</span>}
+                <ArrowRight className="size-5 text-sky-600 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.5} aria-hidden />
+              </span>
+            </Link>
+          </li>
         )
       })}
-
-      <CtaBand
-        title="Not sure which course is right for you?"
-        text="Tell us who you are training and what you would like to achieve, and we will recommend the right course."
-      />
-    </>
+    </ul>
   )
 }

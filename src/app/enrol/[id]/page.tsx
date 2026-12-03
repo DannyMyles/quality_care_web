@@ -32,35 +32,35 @@ export default async function EnrolPage({ params }: Params) {
       </nav>
       <div className="mt-6 grid gap-4 lg:grid-cols-12">
         <aside className="lg:col-span-4">
-          <div className="rounded-[2rem] bg-night p-7 text-white lg:sticky lg:top-28">
-            <span className="grid size-12 place-items-center rounded-2xl bg-white/10 text-sky ring-1 ring-white/15">
+          <div className="rounded-sm border border-line bg-white p-7 lg:sticky lg:top-28">
+            <span className="grid size-12 place-items-center rounded-sm bg-ice text-sky-600">
               <ServiceIcon name={service?.icon ?? "heart"} className="size-6" />
             </span>
-            <p className="eyebrow mt-6 text-sky before:bg-white">You are enrolling for</p>
-            <h1 className="display mt-3 text-3xl text-white">{c.course_name}</h1>
-            <ul className="mt-6 space-y-3 text-white/85">
-              <li className="flex gap-3"><CalendarDays className="mt-0.5 size-5 shrink-0 text-sky" aria-hidden />{dateRange(c.start_date, c.end_date)} · {length} day{length > 1 ? "s" : ""}</li>
-              {c.venue && <li className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-sky" aria-hidden />{c.venue}</li>}
-              {c.cpd_points > 0 && <li className="flex gap-3"><Award className="mt-0.5 size-5 shrink-0 text-sky" aria-hidden />{c.cpd_points} CPD points</li>}
-              {c.places_left !== null && c.open && <li className="flex gap-3"><Users className="mt-0.5 size-5 shrink-0 text-sky" aria-hidden />{c.places_left} place{c.places_left === 1 ? "" : "s"} left</li>}
+            <p className="eyebrow mt-6">You are enrolling for</p>
+            <h1 className="display mt-3 text-3xl">{c.course_name}</h1>
+            <ul className="mt-6 space-y-3 text-slate">
+              <li className="flex gap-3"><CalendarDays className="mt-0.5 size-5 shrink-0 text-sky-600" aria-hidden />{dateRange(c.start_date, c.end_date)} · {length} day{length > 1 ? "s" : ""}</li>
+              {c.venue && <li className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-sky-600" aria-hidden />{c.venue}</li>}
+              {c.cpd_points > 0 && <li className="flex gap-3"><Award className="mt-0.5 size-5 shrink-0 text-sky-600" aria-hidden />{c.cpd_points} CPD points</li>}
+              {c.places_left !== null && c.open && <li className="flex gap-3"><Users className="mt-0.5 size-5 shrink-0 text-sky-600" aria-hidden />{c.places_left} place{c.places_left === 1 ? "" : "s"} left</li>}
             </ul>
-            <div className="mt-8 border-t border-white/10 pt-6">
-              <p className="text-sm text-white/60">Fee per person</p>
-              <p className="display mt-1 text-4xl text-white">{kes(c.fee)}</p>
+            <div className="mt-8 border-t border-line pt-6">
+              <p className="text-sm text-muted">Fee per person</p>
+              <p className="mt-1 text-3xl font-semibold tracking-tight text-ink">{kes(c.fee)}</p>
             </div>
             {service && (
-              <Link href={`/services/${service.slug}/`} className="mt-6 inline-block text-sm font-semibold text-sky hover:underline">About this course →</Link>
+              <Link href={`/services/${service.slug}/`} className="mt-6 inline-block text-sm font-semibold text-sky-600 hover:underline">About this course →</Link>
             )}
           </div>
         </aside>
-        <div className="rounded-[2rem] bg-white p-6 shadow-soft sm:p-10 lg:col-span-8">
+        <div className="rounded-sm bg-white p-6 shadow-soft sm:p-10 lg:col-span-8">
           {c.open ? (
-            <EnrolForm classId={c.id} fee={c.fee} placesLeft={c.places_left} />
+            <EnrolForm classId={c.id} placesLeft={c.places_left} />
           ) : (
             <div className="py-10 text-center">
               <p className="text-2xl font-bold text-ink">{c.closed_reason}</p>
               <p className="mt-3">Please choose another date from the calendar.</p>
-              <Link href={`/calendar/?course=${c.course}`} className="mt-6 inline-block rounded-full bg-indigo px-6 py-3 font-semibold text-white">See other {c.course} dates</Link>
+              <Link href={`/calendar/?course=${c.course}`} className="mt-6 inline-block rounded-sm bg-indigo px-6 py-3 font-semibold text-white">See other {c.course} dates</Link>
             </div>
           )}
         </div>

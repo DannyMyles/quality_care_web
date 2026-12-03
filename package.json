@@ -8,7 +8,8 @@
     "start": "next start -p 3260",
     "typecheck": "tsc --noEmit",
     "bundle": "next build && cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/",
-    "check": "node tests/check-site.cjs"
+    "check": "node tests/check-site.cjs",
+    "check:a11y": "node tests/check-a11y.cjs"
   },
   "dependencies": {
     "lucide-react": "^1.47.0",

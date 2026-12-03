@@ -1,40 +1,51 @@
 @import "tailwindcss";
 
 /*
- * Quality Care visual identity.
- * Colours come from the Quality Care logo (indigo wordmark, sky-blue mark),
- * deepened for text and softened for surfaces.
+ * Quality Care visual identity, on the calm editorial template (serif headings, generous space,
+ * square corners, few boxes). Colours come from the Quality Care logo: a deep navy for text and
+ * dark bands, indigo for actions, sky blue as the single accent. The training photographs carry
+ * the colour; the page stays quiet.
  */
 @theme {
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
   --color-ink: #12133d; /* headings, darkest text */
-  --color-night: #14154f; /* dark panels */
-  --color-indigo: #2e3094; /* primary brand */
+  --color-night: #10123f; /* dark bands */
+  --color-indigo: #2e3094; /* actions */
   --color-indigo-600: #25277d;
-  --color-sky: #00a3e0; /* brand accent */
-  --color-sky-600: #007dad; /* darkest sky that still reads as brand blue; 4.6:1 on white */
-  --color-mist: #f5f7fb; /* page background */
-  --color-ice: #e6f5fc; /* soft sky tint */
-  --color-lilac: #eceefa; /* soft indigo tint */
-  --color-slate: #4a5068; /* body text */
-  --color-muted: #5f657d; /* passes 4.5:1 on white and on every tinted panel */
-  --color-line: #e2e5f0;
+  --color-sky: #00a3e0; /* the accent: lines, numbers, large text on dark */
+  --color-sky-600: #00729e; /* sky for small text on light; 4.7:1 or better on every light surface */
+  --color-sky-soft: #8fd3f0; /* sky on dark bands */
+  --color-mist: #f7f8fb; /* page background */
+  --color-paper: #eef1f7; /* alternate sections */
+  --color-ice: #e6f5fc;
+  --color-lilac: #eceefa;
+  --color-slate: #3f4560; /* body text; 9.7:1 on mist */
+  --color-muted: #5f657d; /* secondary text; passes 4.5:1 on every light surface */
+  --color-line: #dfe3ec;
 
-  --radius-panel: 2rem;
-  --radius-card: 1.5rem;
+  --radius-panel: 0.25rem;
+  --radius-card: 0.25rem;
 
-  --shadow-soft: 0 1px 2px rgb(18 19 61 / 0.04), 0 12px 32px -12px rgb(18 19 61 / 0.14);
-  --shadow-lift: 0 2px 4px rgb(18 19 61 / 0.05), 0 28px 56px -20px rgb(18 19 61 / 0.28);
+  --shadow-soft: 0 1px 2px rgb(18 19 61 / 0.04), 0 12px 32px -14px rgb(18 19 61 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(18 19 61 / 0.05), 0 30px 60px -28px rgb(18 19 61 / 0.35);
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-marquee: marquee 40s linear infinite;
   /* Entrance for content on the first screen. Pure CSS, so it starts with the first paint and never
      waits for JavaScript (starting at 0.01, not 0, keeps it a "visible" paint for browsers). */
-  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-page: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-rise: rise 0.9s var(--ease-luxe) both;
+  --animate-page: rise 0.45s var(--ease-luxe) both;
+  --animate-kenburns: kenburns 9s ease-out both;
   @keyframes rise {
-    from { opacity: 0.01; transform: translateY(14px); }
+    from { opacity: 0.01; transform: translateY(16px); }
     to { opacity: 1; transform: none; }
+  }
+  @keyframes kenburns {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
   }
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -54,21 +65,27 @@
     background: var(--color-mist);
     color: var(--color-slate);
     font-family: var(--font-sans);
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
   h1, h2, h3, h4 {
+    font-family: var(--font-serif);
     color: var(--color-ink);
-    letter-spacing: -0.025em;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
+  /* Cormorant's default numerals rise and fall like lowercase letters; use even, full-height ones. */
+  .font-serif, h1, h2, h3, h4 { font-variant-numeric: lining-nums; }
   ::selection { background: var(--color-sky); color: white; }
   :focus-visible {
     outline: 2px solid var(--color-sky);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 2px;
   }
 }
 
@@ -88,42 +105,38 @@
 
 @utility container-page {
   width: 100%;
-  max-width: 96rem;
+  max-width: 84rem;
   margin-inline: auto;
   padding-inline: 1rem;
-  @media (width >= 40rem) { padding-inline: 1.5rem; }
-  @media (width >= 64rem) { padding-inline: 2rem; }
-  @media (width >= 96rem) { padding-inline: 3rem; }
+  @media (width >= 40rem) { padding-inline: 2rem; }
+  @media (width >= 64rem) { padding-inline: 3rem; }
 }
 
+/* Small spaced capitals above headings. */
 @utility eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  line-height: 1.6;
   text-transform: uppercase;
-  color: var(--color-indigo);
-  &::before {
-    content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 9999px;
-    background: var(--color-sky);
-  }
+  color: var(--color-sky-600);
 }
 
+/* Large serif headings and figures. */
 @utility display {
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.04;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
 }
 
 /* Frosted panel for text over photographs: dark enough to stay readable on bright images. */
 @utility glass-dark {
-  background: rgb(18 19 61 / 0.5);
-  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(16 18 63 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.16);
   backdrop-filter: blur(16px) saturate(1.2);
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
 }
@@ -155,3 +168,7 @@ html[data-consent-set] .consent-banner:not([data-reopened]) { display: none; }
   html:not([data-consent-set]) .wa-widget,
   html[data-consent-open] .wa-widget { display: none; }
 }
+
+
+/* A page that ends on the call to action runs straight into the footer, with no stripe between. */
+main:has(section.cta-band:last-of-type) + footer { margin-top: 0; }

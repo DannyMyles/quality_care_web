@@ -24,37 +24,39 @@ export default function FaqPage() {
     <>
       <PageHero
         eyebrow="FAQ"
-        title={<>Questions, <span className="text-indigo">answered.</span></>}
+        title={<>Questions, <em className="text-sky-soft">answered</em>.</>}
         text="Everything you need to know about our courses, certification and how to get started. Can't find your answer? Ask us directly."
         image="/images/training-classroom-lecture.jpg"
         imageAlt="An instructor teaching a Quality Care class"
         crumbs={[{ label: "Home", href: "/" }, { label: "FAQ" }]}
       >
-        <ButtonLink href="/contact-us/#enquiry">Ask a question</ButtonLink>
+        <ButtonLink href="/contact-us/#enquiry" variant="light">Ask a question</ButtonLink>
       </PageHero>
 
-      <section className="container-page mt-16 sm:mt-20">
-        <div className="mx-auto max-w-4xl space-y-3">
-          {faqs.map((f, i) => (
-            <Reveal key={f.q} delay={Math.min(i, 4) * 0.04}>
-              <details className="group rounded-[1.5rem] bg-white shadow-soft open:shadow-lift [&_summary::-webkit-details-marker]:hidden" open={i === 0}>
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 p-6 text-lg font-bold text-ink sm:p-7 sm:text-xl">
+      <section className="py-20 sm:py-28">
+        <div className="container-page grid gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <p className="eyebrow">Frequently asked</p>
+            <h2 className="mt-4 text-4xl sm:text-5xl">Good to <em>know</em></h2>
+          </Reveal>
+          <div className="divide-y divide-line border-y border-line lg:col-span-8">
+            {faqs.map((f, i) => (
+              <details key={f.q} className="group [&_summary::-webkit-details-marker]:hidden" open={i === 0}>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-serif text-2xl text-ink sm:text-[1.7rem]">
                   {f.q}
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ice text-sky-600 transition-transform duration-300 group-open:rotate-45 group-open:bg-indigo group-open:text-white">
-                    <Plus className="size-5" aria-hidden />
-                  </span>
+                  <Plus className="size-5 shrink-0 text-sky-600 transition-transform duration-300 group-open:rotate-45" strokeWidth={1.5} aria-hidden />
                 </summary>
-                <div className="px-6 pb-7 sm:px-7">
-                  <p className="max-w-3xl text-lg leading-relaxed">{f.a}</p>
+                <div className="pb-7">
+                  <p className="max-w-3xl text-lg text-muted">{f.a}</p>
                   {f.link && (
-                    <Link href={f.link.href} className="mt-4 inline-block font-semibold text-indigo hover:underline">
+                    <Link href={f.link.href} className="mt-4 inline-block text-[0.76rem] font-semibold uppercase tracking-[0.16em] text-sky-600 hover:text-ink">
                       {f.link.label} →
                     </Link>
                   )}
                 </div>
               </details>
-            </Reveal>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 

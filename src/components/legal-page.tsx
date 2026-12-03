@@ -1,5 +1,4 @@
-import Link from "next/link"
-import { ChevronRight } from "lucide-react"
+import { PageHero } from "./page-hero"
 
 type Props = {
   eyebrow: string
@@ -13,32 +12,17 @@ type Props = {
 export function LegalPage({ eyebrow, title, intro, updated, sections }: Props) {
   return (
     <>
-      <section className="container-page pt-28 sm:pt-32">
-        <div className="rounded-[2rem] bg-white px-6 py-12 shadow-soft sm:px-12 sm:py-16">
-          <nav aria-label="Breadcrumb">
-            <ol className="flex items-center gap-1 text-sm text-muted">
-              <li><Link href="/" className="hover:text-indigo">Home</Link></li>
-              <li className="flex items-center gap-1"><ChevronRight className="size-3.5" aria-hidden /><span aria-current="page" className="text-ink">{title}</span></li>
-            </ol>
-          </nav>
-          <div className="animate-rise">
-            <p className="eyebrow mt-8">{eyebrow}</p>
-            <h1 className="display mt-4 text-[2.4rem] sm:text-5xl lg:text-6xl">{title}</h1>
-            <div className="mt-6 max-w-3xl text-lg leading-relaxed">{intro}</div>
-            {updated && <p className="mt-6 text-sm font-medium text-muted">Last updated: {updated}</p>}
-          </div>
-        </div>
-      </section>
+      <PageHero eyebrow={eyebrow} title={title} crumbs={[{ label: "Home", href: "/" }, { label: title }]} />
 
-      <section className="container-page mt-12">
-        <div className="grid gap-10 lg:grid-cols-12">
+      <section className="container-page py-20 sm:py-24">
+        <div className="grid gap-12 lg:grid-cols-12">
           <aside className="lg:col-span-3">
             <nav aria-label="On this page" className="lg:sticky lg:top-28">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">On this page</p>
+              <p className="eyebrow">On this page</p>
               <ol className="mt-4 space-y-1 border-l border-line">
                 {sections.map((s) => (
                   <li key={s.id}>
-                    <a href={`#${s.id}`} className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-sm text-slate transition-colors hover:border-indigo hover:text-indigo">
+                    <a href={`#${s.id}`} className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-sm text-slate transition-colors hover:border-sky hover:text-ink">
                       {s.title}
                     </a>
                   </li>
@@ -46,16 +30,20 @@ export function LegalPage({ eyebrow, title, intro, updated, sections }: Props) {
               </ol>
             </nav>
           </aside>
-          <div className="space-y-4 lg:col-span-9">
-            {sections.map((s, i) => (
-              <section key={s.id} id={s.id} className="scroll-mt-28 rounded-[1.75rem] bg-white p-6 shadow-soft sm:p-9">
-                <h2 className="flex items-baseline gap-3 text-2xl font-bold">
-                  <span className="text-sm font-bold text-sky-600">{String(i + 1).padStart(2, "0")}</span>
-                  {s.title}
-                </h2>
-                <div className="prose-qc mt-4">{s.body}</div>
-              </section>
-            ))}
+          <div className="lg:col-span-8 lg:col-start-5">
+            <div className="text-lg text-slate">{intro}</div>
+            {updated && <p className="mt-4 text-sm text-muted">Last updated: {updated}</p>}
+            <div className="mt-12 divide-y divide-line border-t border-line">
+              {sections.map((s, i) => (
+                <section key={s.id} id={s.id} className="scroll-mt-28 py-10">
+                  <h2 className="flex items-baseline gap-4 text-3xl">
+                    <span className="font-serif text-xl italic text-sky-600">{String(i + 1).padStart(2, "0")}</span>
+                    {s.title}
+                  </h2>
+                  <div className="prose-qc mt-5">{s.body}</div>
+                </section>
+              ))}
+            </div>
           </div>
         </div>
       </section>

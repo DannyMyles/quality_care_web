@@ -1,49 +1,36 @@
-import Image from "next/image"
 import { Phone } from "lucide-react"
 import { ButtonLink } from "./button"
 import { Reveal } from "./reveal"
 import { site } from "@/content/site"
 
+/** Closing call to action: a light blue band with a centred message and two choices. No top margin:
+ * every section above it ends with its own padding, so a margin would show as a stripe. */
 export function CtaBand({
   title = "Ready to learn how to save a life?",
-  text = "Tell us who you would like to train and which course interests you. We will get back to you with the next steps.",
+  text = "Pick a class on our Training Calendar, or tell us who you would like to train and we'll help you choose.",
   course,
 }: {
   title?: string
   text?: string
   course?: string
 }) {
-  const href = course ? `/contact-us/?course=${course}#enquiry` : "/contact-us/#enquiry"
+  const enquire = course ? `/contact-us/?course=${course}#enquiry` : "/contact-us/#enquiry"
   return (
-    <section className="container-page mt-24 sm:mt-32">
-      <Reveal>
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-indigo px-6 py-14 sm:px-12 sm:py-16 lg:px-16">
-          <Image
-            src="/images/training-cpr-practice.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            className="-z-20 object-cover opacity-25 mix-blend-luminosity"
-          />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-indigo via-indigo/95 to-indigo/55" />
-          <div className="grid items-end gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="eyebrow text-sky before:bg-white">Enquire today</p>
-              <h2 className="display mt-4 text-[2rem] text-white sm:text-5xl">{title}</h2>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">{text}</p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-              <ButtonLink href={href} variant="light">Send an enquiry</ButtonLink>
-              <a
-                href={site.phones[0].href}
-                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-white/30 px-6 font-semibold text-white transition-colors hover:bg-white/10"
-              >
-                <Phone className="size-4" aria-hidden /> {site.phones[0].display}
-              </a>
-            </div>
+    <section className="cta-band border-t border-line py-20 sm:py-24">
+      <div className="container-page text-center">
+        <Reveal className="mx-auto max-w-3xl">
+          <p className="eyebrow">Enrol today</p>
+          <h2 className="mt-5 text-4xl sm:text-5xl">{title}</h2>
+          <p className="mx-auto mt-6 max-w-xl text-lg text-slate">{text}</p>
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <ButtonLink href="/calendar/">Book a class</ButtonLink>
+            <ButtonLink href={enquire} variant="outline" arrow={false}>Send an enquiry</ButtonLink>
           </div>
-        </div>
-      </Reveal>
+          <a href={site.phones[0].href} className="mt-8 inline-flex items-center gap-2 text-slate transition-colors hover:text-ink">
+            <Phone className="size-4" aria-hidden /> Or call {site.phones[0].display}
+          </a>
+        </Reveal>
+      </div>
     </section>
   )
 }
