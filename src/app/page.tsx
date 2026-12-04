@@ -34,7 +34,7 @@ const slides: Slide[] = [
 /** Five clinical courses, and one door for organisations. */
 const featured = [
   { slug: "basic-life-support", image: "/images/courses/bls-acls/03.jpg", alt: "Participants practising CPR on manikins on the floor" },
-  { slug: "advanced-cardiac-life-support", image: "/images/training-airway-management.jpg" },
+  { slug: "advanced-cardiac-life-support", image: "/images/courses/bls-acls/07.jpg", alt: "A trainee using a defibrillator trainer on a manikin" },
   { slug: "pediatric-advanced-life-support", image: "/images/courses/pals/02.jpg", alt: "Trainees practising infant resuscitation" },
   { slug: "first-aid", image: "/images/training-aed-manikin.jpg" },
   { slug: "emergency-care-training", image: "/images/training-defibrillation.jpg" },
@@ -175,9 +175,7 @@ export default async function HomePage() {
               <SectionHeading eyebrow="What we stand for" title={<>Quality, affordability, consistency</>} />
             </Reveal>
             <Reveal delay={0.1} className="mt-10 flex items-center gap-4">
-              <span className="grid size-20 shrink-0 place-items-center rounded-full bg-white shadow-soft ring-1 ring-line">
-                <Image src="/images/brand/aha-100-years-bold-hearts.png" alt="American Heart Association: 100 Years, Bold Hearts" width={317} height={300} className="h-auto w-[68%]" />
-              </span>
+              <Image src={certification.badge} alt={certification.badgeAlt} width={300} height={300} className="size-20 shrink-0 rounded-full bg-white shadow-soft ring-1 ring-line" />
               <p className="max-w-xs text-sm text-muted">{certification.heading} <span className="text-ink">{certification.body}</span></p>
             </Reveal>
           </div>

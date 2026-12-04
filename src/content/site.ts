@@ -149,15 +149,9 @@ export const clients = [
 export const certification = {
   heading: "We are internationally certified to offer life-saving courses by:",
   body: "American Heart Association",
-  badge: "/images/brand/aha-aligned-training-site.jpg",
-  badgeAlt: "Aligned American Heart Association Training Site badge",
+  badge: "/images/brand/aha-authorized-training-center.png",
+  badgeAlt: "American Heart Association Authorized Training Center badge",
 }
-
-/** American Heart Association marks shown beside the homepage figures (supplied by Quality Care). */
-export const ahaLogos = [
-  { src: "/images/brand/aha-authorized-training-center.png", alt: "American Heart Association Authorized Training Center", w: 300, h: 300, pad: false },
-  { src: "/images/brand/aha-100-years-bold-hearts.png", alt: "American Heart Association: 100 Years, Bold Hearts", w: 317, h: 300, pad: true },
-]
 
 export type NavItem = { label: string; href: string; children?: { label: string; href: string; note?: string }[] }
 
