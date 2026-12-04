@@ -148,8 +148,8 @@ export const services: Service[] = [
     body: [
       "Our Emergency Care Training equips health care providers to respond to emergencies following Basic Life Support and Advanced Cardiac Life Support protocols.",
     ],
-    image: "/images/training-airway-management.jpg",
-    imageAlt: "Trainees practising airway management with a bag-valve mask",
+    image: "/images/courses/bls-acls/09.jpg",
+    imageAlt: "An instructor leading an ACLS session with a cardiac monitor and manikin",
     aha: true,
   },
   {

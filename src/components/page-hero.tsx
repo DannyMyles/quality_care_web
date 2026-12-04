@@ -25,6 +25,8 @@ export function PageHero({ eyebrow, title, text, image, focus = "50% 40%", crumb
           <Image src={image} alt="" fill priority sizes="100vw" className="-z-20 animate-kenburns object-cover" style={{ objectPosition: focus }} />
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/35 to-black/15" />
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/45 via-black/15 to-transparent" />
+          {/* Phones crop the photo tall, so the heading covers more of it: a little more shade there. */}
+          <div aria-hidden className="absolute inset-0 -z-10 bg-black/15 sm:hidden" />
         </>
       ) : (
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_80%_0%,rgb(0_163_224/0.45),transparent),radial-gradient(50%_50%_at_0%_100%,rgb(0_114_158/0.5),transparent)]" />

@@ -18,6 +18,8 @@ export const albums: Album[] = [
       p("bls-acls", 5, 1280, 853, "Trainees practising infant CPR at a skills table"),
       p("bls-acls", 6, 1280, 853, "An instructor guiding trainees on infant manikins"),
       p("bls-acls", 7, 1040, 694, "A trainee using a defibrillator trainer on a manikin"),
+      p("bls-acls", 9, 1280, 853, "An instructor leading an ACLS session with a cardiac monitor and manikin"),
+      p("bls-acls", 10, 943, 1280, "An instructor teaching beside a cardiac monitor and manikin"),
       p("bls-acls", 8, 1040, 729, "A BLS and ACLS class group photo"),
     ],
   },

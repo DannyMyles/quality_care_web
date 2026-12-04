@@ -34,10 +34,10 @@ const slides: Slide[] = [
 /** Five clinical courses, and one door for organisations. */
 const featured = [
   { slug: "basic-life-support", image: "/images/courses/bls-acls/03.jpg", alt: "Participants practising CPR on manikins on the floor" },
-  { slug: "advanced-cardiac-life-support", image: "/images/courses/bls-acls/07.jpg", alt: "A trainee using a defibrillator trainer on a manikin" },
+  { slug: "advanced-cardiac-life-support", image: "/images/courses/bls-acls/10.jpg", alt: "An instructor teaching beside a cardiac monitor and manikin" },
   { slug: "pediatric-advanced-life-support", image: "/images/courses/pals/02.jpg", alt: "Trainees practising infant resuscitation" },
-  { slug: "first-aid", image: "/images/training-aed-manikin.jpg" },
-  { slug: "emergency-care-training", image: "/images/training-defibrillation.jpg" },
+  { slug: "first-aid", image: "/images/courses/first-aid/04.jpg", alt: "Trainees turning a casualty into the recovery position", focus: "38% 50%" },
+  { slug: "emergency-care-training", image: "/images/courses/bls-acls/07.jpg", alt: "A trainee using a defibrillator trainer on a manikin" },
 ]
 
 export default async function HomePage() {
@@ -111,14 +111,14 @@ export default async function HomePage() {
           </div>
 
           <ul className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map(({ slug, image, alt }: { slug: string; image: string; alt?: string }, i) => {
+            {featured.map(({ slug, image, alt, focus }: { slug: string; image: string; alt?: string; focus?: string }, i) => {
               const s = getService(slug)!
               const live = s.code ? courses?.find((c) => c.code === s.code) : undefined
               return (
                 <Reveal as="li" key={slug} delay={(i % 3) * 0.1}>
                   <Link href={`/services/${slug}/`} className="group block">
                     <div className="relative isolate aspect-[4/5] overflow-hidden rounded-lg bg-line">
-                      <Image src={image} alt={alt ?? s.imageAlt ?? ""} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-luxe)] group-hover:scale-105" />
+                      <Image src={image} alt={alt ?? s.imageAlt ?? ""} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" style={focus ? { objectPosition: focus } : undefined} className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-luxe)] group-hover:scale-105" />
                       {s.short && s.short.length <= 5 && <span className="absolute left-4 top-4 bg-mist/90 px-3 py-1 text-xs font-semibold tracking-[0.16em] text-ink">{s.short}</span>}
                     </div>
                     <h3 className="mt-6 flex items-center justify-between gap-4 text-[1.3rem]">
