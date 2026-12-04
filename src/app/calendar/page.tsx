@@ -22,7 +22,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
     <>
       <PageHero
         eyebrow="Training Calendar"
-        title={<>Find your next <em className="text-sky-soft">class</em>.</>}
+        title={<>Find your next <span className="text-sky-soft">class</span>.</>}
         text={`${open ? `${open} classes are open for enrolment. ` : ""}Choose a date, we confirm your place, and your invoice arrives with a link to pay by M-Pesa.`}
         image="/images/training-hands-on-equipment.jpg"
         crumbs={[{ label: "Home", href: "/" }, { label: "Training Calendar" }]}
@@ -33,7 +33,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
           <ClassCalendar classes={classes} courses={courses} initialCourse={course} />
         ) : (
           <div className="border-y border-line py-16 text-center">
-            <p className="font-serif text-3xl text-ink">Class dates can&apos;t be shown right now.</p>
+            <p className="font-serif text-2xl text-ink">Class dates can&apos;t be shown right now.</p>
             <p className="mt-3 text-muted">Please call us and we&apos;ll tell you the next dates for your course.</p>
             <a href={site.phones[0].href} className="mt-8 inline-flex min-h-12 items-center gap-2 bg-sky-600 px-7 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-white">
               <Phone className="size-4" aria-hidden /> {site.phones[0].display}

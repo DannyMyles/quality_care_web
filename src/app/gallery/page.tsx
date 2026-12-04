@@ -14,7 +14,7 @@ export default function GalleryPage() {
     <>
       <PageHero
         eyebrow="Gallery"
-        title={<>Inside our <em className="text-sky-soft">training</em>.</>}
+        title={<>Inside our <span className="text-sky-soft">training</span>.</>}
         text="Real moments from our classes: rigorous theory and practical training, and the people who take part."
         image="/images/cohort-outdoor.jpg"
         crumbs={[{ label: "Home", href: "/" }, { label: "Gallery" }]}

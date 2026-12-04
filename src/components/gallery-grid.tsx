@@ -44,7 +44,7 @@ export function GalleryGrid() {
                 lastTrigger.current = e.currentTarget
                 setOpen(i)
               }}
-              className="group relative block w-full overflow-hidden rounded-sm bg-line"
+              className="group relative isolate block w-full overflow-hidden rounded-lg bg-line"
               aria-label={`View larger: ${p.alt}`}
             >
               {/* The button's label already describes the photo, so the image itself stays silent. */}

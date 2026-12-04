@@ -23,7 +23,8 @@ export function PageHero({ eyebrow, title, text, image, focus = "50% 40%", crumb
       {image ? (
         <>
           <Image src={image} alt="" fill priority sizes="100vw" className="-z-20 animate-kenburns object-cover" style={{ objectPosition: focus }} />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-indigo/95 via-indigo/70 to-indigo/55" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/35 to-black/15" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/45 via-black/15 to-transparent" />
         </>
       ) : (
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_80%_0%,rgb(0_163_224/0.45),transparent),radial-gradient(50%_50%_at_0%_100%,rgb(0_114_158/0.5),transparent)]" />
@@ -43,7 +44,7 @@ export function PageHero({ eyebrow, title, text, image, focus = "50% 40%", crumb
             </nav>
           )}
           <p className="eyebrow animate-rise text-sky-soft">{eyebrow}</p>
-          <h1 className="mt-5 animate-rise text-5xl text-white [animation-delay:120ms] sm:text-6xl lg:text-7xl">{title}</h1>
+          <h1 className="mt-5 animate-rise text-4xl text-white [animation-delay:120ms] sm:text-5xl lg:text-[3.4rem]">{title}</h1>
           {text && <p className="mt-6 max-w-2xl animate-rise text-lg text-white/80 [animation-delay:240ms]">{text}</p>}
           {children && <div className="mt-9 flex animate-rise flex-col gap-3 [animation-delay:360ms] sm:flex-row sm:flex-wrap">{children}</div>}
           {aside && <div className="mt-6 animate-rise [animation-delay:420ms]">{aside}</div>}

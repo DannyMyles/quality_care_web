@@ -96,7 +96,7 @@ export function EnrolForm({ classId, placesLeft }: { classId: string; placesLeft
         <motion.span initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 16 }} className="mx-auto grid size-20 place-items-center rounded-full bg-ice text-sky-600">
           <CheckCircle2 className="size-10" aria-hidden />
         </motion.span>
-        <h2 className="mt-6 text-3xl font-bold">Request received</h2>
+        <h2 className="mt-6 text-2xl font-bold">Request received</h2>
         <p className="mt-2 text-lg">Your reference is <strong className="text-indigo">{result.reference}</strong></p>
         <div className="mx-auto mt-8 max-w-md space-y-3 rounded-sm bg-mist p-6 text-left">
           <Step n={1} done>We&apos;ve received your request for {result.participants} place{result.participants === 1 ? "" : "s"}.</Step>
@@ -112,7 +112,7 @@ export function EnrolForm({ classId, placesLeft }: { classId: string; placesLeft
   return (
     <form onSubmit={submit} noValidate className="relative">
       <p className="eyebrow">Enrolment</p>
-      <h2 className="display mt-3 text-3xl sm:text-4xl">Who is enrolling?</h2>
+      <h2 className="display mt-3 text-2xl sm:text-3xl">Who is enrolling?</h2>
 
       <div className="mt-6 grid grid-cols-2 gap-3" role="radiogroup" aria-label="Enrolling as">
         {([

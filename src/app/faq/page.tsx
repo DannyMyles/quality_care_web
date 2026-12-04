@@ -24,7 +24,7 @@ export default function FaqPage() {
     <>
       <PageHero
         eyebrow="FAQ"
-        title={<>Questions, <em className="text-sky-soft">answered</em>.</>}
+        title={<>Questions, <span className="text-sky-soft">answered</span>.</>}
         text="Everything you need to know about our courses, certification and how to get started. Can't find your answer? Ask us directly."
         image="/images/training-classroom-lecture.jpg"
         imageAlt="An instructor teaching a Quality Care class"
@@ -37,12 +37,12 @@ export default function FaqPage() {
         <div className="container-page grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <p className="eyebrow">Frequently asked</p>
-            <h2 className="mt-4 text-4xl sm:text-5xl">Good to <em>know</em></h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Good to know</h2>
           </Reveal>
           <div className="divide-y divide-line border-y border-line lg:col-span-8">
             {faqs.map((f, i) => (
               <details key={f.q} className="group [&_summary::-webkit-details-marker]:hidden" open={i === 0}>
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-serif text-2xl text-ink sm:text-[1.7rem]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-serif text-lg font-medium text-ink sm:text-xl">
                   {f.q}
                   <Plus className="size-5 shrink-0 text-sky-600 transition-transform duration-300 group-open:rotate-45" strokeWidth={1.5} aria-hidden />
                 </summary>

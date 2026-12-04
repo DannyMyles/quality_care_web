@@ -55,7 +55,7 @@ export function Header() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500",
-        solid ? "bg-mist/92 shadow-[0_1px_0_var(--color-line)] backdrop-blur-md" : open ? "bg-transparent" : "bg-gradient-to-b from-indigo/95 via-indigo/60 to-transparent",
+        solid ? "bg-mist/92 shadow-[0_1px_0_var(--color-line)] backdrop-blur-md" : open ? "bg-transparent" : "bg-gradient-to-b from-black/65 via-black/35 to-transparent",
       )}
     >
       <div className={cn("container-page flex items-center justify-between transition-[height] duration-500", solid ? "h-18" : "h-22")}>
@@ -81,7 +81,7 @@ export function Header() {
             href="/calendar/"
             className={cn(
               "inline-flex h-11 items-center px-5 text-[0.74rem] font-semibold uppercase tracking-[0.18em] transition-colors duration-300",
-              light ? "border border-white/50 text-white hover:bg-white hover:text-ink" : "bg-sky-600 text-white hover:bg-indigo",
+              light ? "bg-white text-ink hover:bg-sky-soft" : "bg-sky-600 text-white hover:bg-indigo",
             )}
           >
             Book a class
@@ -122,7 +122,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={pathname === item.href ? "page" : undefined}
-                    className="block border-b border-line py-4 font-serif text-4xl text-ink aria-[current=page]:italic aria-[current=page]:text-sky-600"
+                    className="block border-b border-line py-4 font-serif text-3xl text-ink aria-[current=page]:text-sky-600"
                   >
                     {item.label}
                   </Link>

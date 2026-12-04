@@ -18,7 +18,7 @@ export function ClassList({ classes }: { classes: LiveClass[] }) {
                 <span className="mt-1 block text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-muted">{d.toLocaleString("en-KE", { month: "short", timeZone: "UTC" })}</span>
               </span>
               <span>
-                <span className="block font-serif text-2xl leading-tight text-ink sm:text-3xl">{c.course_name}</span>
+                <span className="block font-serif text-lg font-medium leading-snug text-ink sm:text-xl">{c.course_name}</span>
                 <span className="mt-1 block text-sm text-muted">{dateRange(c.start_date, c.end_date)}{c.cpd_points ? ` · ${c.cpd_points} CPD points` : ""}</span>
               </span>
               <span className="hidden text-right font-semibold text-ink sm:block">{kes(c.fee)}</span>

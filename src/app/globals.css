@@ -7,8 +7,8 @@
  * the colour; the page stays quiet.
  */
 @theme {
-  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-poppins), ui-sans-serif, system-ui, sans-serif; /* one typeface site-wide: the logo's */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
   --color-ink: #12133d; /* headings, darkest text */
   --color-night: #10123f; /* dark bands */
@@ -74,13 +74,11 @@
     font-family: var(--font-serif);
     color: var(--color-ink);
     font-weight: 600;
-    line-height: 1.08;
-    letter-spacing: -0.01em;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
-  /* Cormorant's default numerals rise and fall like lowercase letters; use even, full-height ones. */
-  .font-serif, h1, h2, h3, h4 { font-variant-numeric: lining-nums; }
   ::selection { background: var(--color-sky); color: white; }
   :focus-visible {
     outline: 2px solid var(--color-sky);

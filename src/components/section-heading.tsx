@@ -16,7 +16,7 @@ export function SectionHeading({ eyebrow, title, text, align = "left", tone = "d
   return (
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && <p className={cn("eyebrow", tone === "light" && "text-sky-soft")}>{eyebrow}</p>}
-      <H className={cn("mt-4 text-[2.5rem] sm:text-5xl lg:text-[3.5rem]", tone === "light" && "text-white")}>{title}</H>
+      <H className={cn("mt-4 text-[1.9rem] sm:text-4xl lg:text-[2.6rem]", tone === "light" && "text-white")}>{title}</H>
       {text && (
         <p className={cn("mt-6 text-lg", tone === "light" ? "text-white/75" : "text-muted", align === "center" && "mx-auto max-w-2xl")}>{text}</p>
       )}

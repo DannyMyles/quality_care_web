@@ -37,7 +37,7 @@ export default async function EnrolPage({ params }: Params) {
               <ServiceIcon name={service?.icon ?? "heart"} className="size-6" />
             </span>
             <p className="eyebrow mt-6">You are enrolling for</p>
-            <h1 className="display mt-3 text-3xl">{c.course_name}</h1>
+            <h1 className="display mt-3 text-2xl">{c.course_name}</h1>
             <ul className="mt-6 space-y-3 text-slate">
               <li className="flex gap-3"><CalendarDays className="mt-0.5 size-5 shrink-0 text-sky-600" aria-hidden />{dateRange(c.start_date, c.end_date)} · {length} day{length > 1 ? "s" : ""}</li>
               {c.venue && <li className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-sky-600" aria-hidden />{c.venue}</li>}

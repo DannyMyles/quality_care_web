@@ -44,8 +44,8 @@ export default async function HomePage() {
         <div className="container-page">
           <div className="max-w-4xl">
             <p className="eyebrow animate-rise text-sky-soft">Emergency care training · Nairobi</p>
-            <h1 className="mt-6 animate-rise text-[3.1rem] leading-[1.02] text-white [animation-delay:150ms] sm:text-7xl lg:text-[6rem]">
-              Acquire <em className="text-sky-soft">life-saving</em> knowledge on emergency response.
+            <h1 className="mt-6 animate-rise text-[2.3rem] leading-[1.1] text-white [animation-delay:150ms] sm:text-5xl lg:text-[4.2rem]">
+              Acquire <span className="text-sky-soft">life-saving</span> knowledge on emergency response.
             </h1>
             <p className="mt-7 max-w-xl animate-rise text-lg text-white/85 [animation-delay:300ms] sm:text-xl">
               First Aid, BLS, ACLS, PALS and more, taught by health care providers to American Heart Association standards.
@@ -67,8 +67,8 @@ export default async function HomePage() {
           <div className="lg:col-span-6">
             <Reveal>
               <p className="eyebrow">{site.tagline}</p>
-              <h2 className="mt-5 text-[2.5rem] sm:text-5xl lg:text-[3.5rem]">
-                We exist out of a passion to <em>safeguard lives</em>.
+              <h2 className="mt-5 text-[1.9rem] sm:text-4xl lg:text-[2.6rem]">
+                We exist out of a passion to safeguard lives.
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
@@ -80,10 +80,10 @@ export default async function HomePage() {
             </Reveal>
           </div>
           <div className="relative lg:col-span-6">
-            <Reveal className="relative ml-auto aspect-[4/5] w-[82%] overflow-hidden">
+            <Reveal className="relative isolate ml-auto aspect-[4/5] w-[82%] overflow-hidden rounded-lg">
               <Image src="/images/training-infant-cpr.jpg" alt="A trainee practising infant resuscitation" fill sizes="(min-width: 1024px) 40vw, 82vw" className="object-cover" />
             </Reveal>
-            <Reveal delay={0.2} className="absolute -bottom-10 left-0 aspect-square w-[46%] overflow-hidden border-[10px] border-mist shadow-lift">
+            <Reveal delay={0.2} className="absolute -bottom-10 left-0 isolate aspect-square w-[46%] overflow-hidden rounded-lg border-[10px] border-mist shadow-lift">
               <Image src="/images/training-skills-assessment.jpg" alt="An instructor working through equipment with a participant" fill sizes="(min-width: 1024px) 22vw, 46vw" className="object-cover" />
             </Reveal>
           </div>
@@ -95,7 +95,7 @@ export default async function HomePage() {
         <div className="container-page">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <Reveal>
-              <SectionHeading eyebrow="Courses" title={<>Training for every <em>first responder</em></>} text="Life support for health care providers, and life-saving skills for workplaces, medics and non-medics alike." />
+              <SectionHeading eyebrow="Courses" title={<>Training for every first responder</>} text="Life support for health care providers, and life-saving skills for workplaces, medics and non-medics alike." />
             </Reveal>
             <Reveal>
               <ButtonLink href="/services/" variant="outline" className="shrink-0">All courses</ButtonLink>
@@ -109,11 +109,11 @@ export default async function HomePage() {
               return (
                 <Reveal as="li" key={slug} delay={(i % 3) * 0.1}>
                   <Link href={`/services/${slug}/`} className="group block">
-                    <div className="relative aspect-[4/5] overflow-hidden bg-line">
+                    <div className="relative isolate aspect-[4/5] overflow-hidden rounded-lg bg-line">
                       <Image src={image} alt={s.imageAlt ?? ""} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-luxe)] group-hover:scale-105" />
                       {s.short && s.short.length <= 5 && <span className="absolute left-4 top-4 bg-mist/90 px-3 py-1 text-xs font-semibold tracking-[0.16em] text-ink">{s.short}</span>}
                     </div>
-                    <h3 className="mt-6 flex items-center justify-between gap-4 text-[1.85rem]">
+                    <h3 className="mt-6 flex items-center justify-between gap-4 text-[1.3rem]">
                       {s.title}
                       <ArrowRight className="size-5 shrink-0 text-sky-600 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.5} aria-hidden />
                     </h3>
@@ -124,11 +124,11 @@ export default async function HomePage() {
             })}
             <Reveal as="li" delay={0.2}>
               <Link href="/services/#business" className="group block">
-                <div className="relative aspect-[4/5] overflow-hidden bg-sky-600">
+                <div className="relative isolate aspect-[4/5] overflow-hidden rounded-lg bg-sky-600">
                   <Image src="/images/training-workplace-session.jpg" alt="A workplace training session" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" className="object-cover opacity-45 mix-blend-luminosity transition-transform duration-[1.4s] ease-[var(--ease-luxe)] group-hover:scale-105" />
-                  <p className="absolute inset-x-6 bottom-6 font-serif text-3xl leading-tight text-white">ISO, audits, safety &amp; compliance</p>
+                  <p className="absolute inset-x-6 bottom-6 font-serif text-2xl leading-tight text-white">ISO, audits, safety &amp; compliance</p>
                 </div>
-                <h3 className="mt-6 flex items-center justify-between gap-4 text-[1.85rem]">
+                <h3 className="mt-6 flex items-center justify-between gap-4 text-[1.3rem]">
                   For organisations
                   <ArrowRight className="size-5 shrink-0 text-sky-600 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.5} aria-hidden />
                 </h3>
@@ -145,7 +145,7 @@ export default async function HomePage() {
           <div className="container-page">
             <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
               <Reveal>
-                <SectionHeading eyebrow="Training Calendar" title={<>Upcoming <em>classes</em></>} />
+                <SectionHeading eyebrow="Training Calendar" title={<>Upcoming classes</>} />
               </Reveal>
               <Reveal>
                 <ButtonLink href="/calendar/" variant="outline" className="shrink-0">Full calendar</ButtonLink>
@@ -163,7 +163,7 @@ export default async function HomePage() {
         <div className="container-page grid gap-16 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <Reveal>
-              <SectionHeading eyebrow="What we stand for" title={<>Quality, affordability, <em>consistency</em></>} />
+              <SectionHeading eyebrow="What we stand for" title={<>Quality, affordability, consistency</>} />
             </Reveal>
             <Reveal delay={0.1} className="mt-10 flex items-center gap-4">
               <Image src={certification.badge} alt={certification.badgeAlt} width={512} height={512} className="size-16 rounded-full bg-white" />
@@ -173,9 +173,9 @@ export default async function HomePage() {
           <ol className="divide-y divide-line border-y border-line lg:col-span-6 lg:col-start-7">
             {values.map((v, i) => (
               <Reveal as="li" key={v.title} delay={i * 0.08} className="grid grid-cols-[3.5rem_1fr] gap-4 py-9">
-                <span className="font-serif text-3xl italic text-sky-600">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-serif text-2xl font-light text-sky-600">{String(i + 1).padStart(2, "0")}</span>
                 <div>
-                  <h3 className="text-[1.9rem]">{v.title}</h3>
+                  <h3 className="text-[1.4rem]">{v.title}</h3>
                   <p className="mt-3 text-muted">{v.text}</p>
                 </div>
               </Reveal>

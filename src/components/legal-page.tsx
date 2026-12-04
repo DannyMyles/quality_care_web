@@ -36,8 +36,8 @@ export function LegalPage({ eyebrow, title, intro, updated, sections }: Props) {
             <div className="mt-12 divide-y divide-line border-t border-line">
               {sections.map((s, i) => (
                 <section key={s.id} id={s.id} className="scroll-mt-28 py-10">
-                  <h2 className="flex items-baseline gap-4 text-3xl">
-                    <span className="font-serif text-xl italic text-sky-600">{String(i + 1).padStart(2, "0")}</span>
+                  <h2 className="flex items-baseline gap-4 text-2xl">
+                    <span className="font-serif text-xl font-light text-sky-600">{String(i + 1).padStart(2, "0")}</span>
                     {s.title}
                   </h2>
                   <div className="prose-qc mt-5">{s.body}</div>

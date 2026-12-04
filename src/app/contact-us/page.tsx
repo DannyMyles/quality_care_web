@@ -16,7 +16,7 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title={<>We&rsquo;re easy to <em className="text-sky-soft">reach</em>.</>}
+        title={<>We&rsquo;re easy to <span className="text-sky-soft">reach</span>.</>}
         text="Ask about a course, training for your team, or any of our services. Call, email or send the form and we'll get back to you."
         image="/images/cohort-halcyon-small.jpg"
         crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
@@ -47,7 +47,7 @@ export default function ContactPage() {
 
           <Reveal delay={0.1} id="enquiry" className="scroll-mt-24 lg:col-span-7 lg:col-start-6">
             <p className="eyebrow">Send an enquiry</p>
-            <h2 className="mt-4 text-4xl sm:text-5xl">How can we <em>help</em>?</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl">How can we help?</h2>
             <div className="mt-10">
               <ContactForm />
             </div>

@@ -24,7 +24,7 @@ export function LocationMap() {
   const allow = () => setShow(true)
 
   return (
-    <div className="relative overflow-hidden rounded-sm bg-white shadow-soft">
+    <div className="relative isolate overflow-hidden rounded-lg bg-white shadow-soft">
       {show ? (
         <iframe
           title={`Map showing ${site.mapLabel}`}

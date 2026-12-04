@@ -75,7 +75,7 @@ export default async function ServicePage({ params }: Params) {
         title={
           <>
             {s.title}
-            {s.short && s.short.length <= 5 && <em className="text-sky-soft"> ({s.short})</em>}
+            {s.short && s.short.length <= 5 && <span className="text-sky-soft"> ({s.short})</span>}
           </>
         }
         text={s.summary}
@@ -90,7 +90,7 @@ export default async function ServicePage({ params }: Params) {
         <div className="container-page grid gap-16 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-7">
             <p className="eyebrow">About this {s.group === "business" ? "service" : "course"}</p>
-            <p className="mt-6 font-serif text-[1.9rem] leading-snug text-ink sm:text-[2.2rem]">{body[0]}</p>
+            <p className="mt-6 font-serif text-xl leading-snug text-ink sm:text-2xl">{body[0]}</p>
             {body.slice(1).map((p) => (
               <p key={p} className="mt-6 text-lg text-muted">{p}</p>
             ))}
@@ -122,7 +122,7 @@ export default async function ServicePage({ params }: Params) {
 
           <Reveal delay={0.1} className="lg:col-span-4 lg:col-start-9">
             <div className="border-t-2 border-sky pt-6 lg:sticky lg:top-28">
-              <h2 className="text-3xl">Interested in {label}?</h2>
+              <h2 className="text-2xl">Interested in {label}?</h2>
               <p className="mt-3 text-muted">
                 {live ? "Pick a date on our Training Calendar and enrol yourself or your whole team online." : "Ask us about upcoming dates, duration and fees, or training for your whole team."}
               </p>
@@ -142,7 +142,7 @@ export default async function ServicePage({ params }: Params) {
         <section className="pb-20 sm:pb-24" aria-labelledby="upcoming-title">
           <div className="container-page">
             <Reveal>
-              <SectionHeading eyebrow="Book a place" title={<span id="upcoming-title">Upcoming <em>{label}</em> classes</span>} />
+              <SectionHeading eyebrow="Book a place" title={<span id="upcoming-title">Upcoming {label} classes</span>} />
             </Reveal>
             <div className="mt-12">
               <ClassList classes={upcoming.slice(0, 4)} />

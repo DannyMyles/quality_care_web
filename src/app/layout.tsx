@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Cormorant_Garamond, Manrope } from "next/font/google"
+import { Poppins } from "next/font/google"
 import "./globals.css"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -9,8 +9,8 @@ import { CookieBanner } from "@/components/cookie-banner"
 import { consentScript } from "@/lib/consent-script"
 import { site } from "@/content/site"
 
-const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-cormorant", display: "swap" })
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" })
+// Poppins: the geometric sans of the Quality Care wordmark, used for every heading and all text.
+const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-poppins", display: "swap" })
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -45,7 +45,7 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // suppressHydrationWarning: the head script may add data-consent-set to <html> before React loads.
-    <html lang="en-KE" className={`${cormorant.variable} ${manrope.variable}`} suppressHydrationWarning>
+    <html lang="en-KE" className={poppins.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: consentScript }} />
       </head>

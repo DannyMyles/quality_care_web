@@ -38,8 +38,8 @@ export function HeroSlideshow({ slides }: { slides: Slide[] }) {
       </AnimatePresence>
 
       {/* Legibility: darker at the bottom-left where the headline sits. */}
-      <div className="absolute inset-0 bg-gradient-to-t from-indigo/95 via-indigo/65 to-indigo/50" />
-      <div className="absolute inset-0 bg-gradient-to-r from-indigo/60 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/10" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/15 to-transparent" />
 
       <div className="absolute bottom-8 right-24 z-10 hidden items-center gap-5 md:flex">
         <p className="text-right text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-white/70" aria-live="polite">

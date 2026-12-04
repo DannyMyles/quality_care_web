@@ -20,7 +20,7 @@ export function CtaBand({
       <div className="container-page text-center">
         <Reveal className="mx-auto max-w-3xl">
           <p className="eyebrow">Enrol today</p>
-          <h2 className="mt-5 text-4xl sm:text-5xl">{title}</h2>
+          <h2 className="mt-5 text-3xl sm:text-4xl">{title}</h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-slate">{text}</p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ButtonLink href="/calendar/">Book a class</ButtonLink>

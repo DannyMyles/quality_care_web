@@ -28,7 +28,7 @@ export default async function CoursesPage() {
     <>
       <PageHero
         eyebrow="Courses"
-        title={<>Courses &amp; <em className="text-sky-soft">services</em></>}
+        title={<>Courses &amp; <span className="text-sky-soft">services</span></>}
         image="/images/training-resuscitation-drill.jpg"
         crumbs={[{ label: "Home", href: "/" }, { label: "Courses" }]}
       />
@@ -36,7 +36,7 @@ export default async function CoursesPage() {
       <section id={groups.providers.anchor} className="scroll-mt-24 py-24 sm:py-28">
         <div className="container-page grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
-            <SectionHeading eyebrow="Training" title={<>Life-saving <em>courses</em></>} />
+            <SectionHeading eyebrow="Training" title={<>Life-saving courses</>} />
           </Reveal>
           <Rows items={clinical} courses={courses} className="lg:col-span-8" />
         </div>
@@ -47,7 +47,7 @@ export default async function CoursesPage() {
         <span id={groups.core.anchor} />
         <div className="container-page grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
-            <SectionHeading eyebrow="For organisations" title={<>Level up your <em>business</em></>} />
+            <SectionHeading eyebrow="For organisations" title={<>Level up your business</>} />
           </Reveal>
           <Rows items={servicesIn("business")} courses={courses} className="lg:col-span-8" />
         </div>
@@ -66,7 +66,7 @@ function Rows({ items, courses, className }: { items: Service[]; courses: LiveCo
         return (
           <li key={s.slug}>
             <Link href={`/services/${s.slug}/`} className="group flex items-center justify-between gap-6 py-5">
-              <span className="font-serif text-2xl text-ink sm:text-[1.7rem]">
+              <span className="font-serif text-lg font-medium text-ink sm:text-xl">
                 {s.title}
                 {s.short && s.short.length <= 5 && <span className="text-muted"> · {s.short}</span>}
               </span>
