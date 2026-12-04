@@ -86,7 +86,7 @@ export function CookieBanner() {
             ref={acceptRef}
             type="button"
             onClick={() => choose("accepted")}
-            className="min-h-11 rounded-sm bg-indigo px-4 text-sm font-semibold text-white transition-colors hover:bg-indigo-600"
+            className="min-h-11 rounded-sm px-4 text-sm font-semibold transition-colors bg-sky-100 text-sky-800 hover:bg-sky-200"
           >
             Accept all
           </button>

@@ -214,9 +214,9 @@ function ClassRow({ c, colour }: { c: LiveClass; colour: string }) {
           <Places c={c} />
         </div>
         {c.open ? (
-          <span className="flex items-center gap-1.5 rounded-md border border-sky-600/50 bg-white py-1.5 pl-4 pr-1.5 text-sm font-semibold text-sky-600 transition-colors group-hover:border-sky-600 group-hover:bg-sky-600 group-hover:text-white">
+          <span className="flex items-center gap-1.5 rounded-md border border-sky-600/50 bg-white py-1.5 pl-4 pr-1.5 text-sm font-semibold text-sky-600 transition-colors group-hover:border-sky-600/50 group-hover:bg-sky-100 group-hover:text-sky-800">
             Enrol
-            <span className="grid size-6 place-items-center rounded-full bg-sky-600/10 transition-transform group-hover:rotate-45 group-hover:bg-white/20"><ArrowUpRight className="size-3.5" aria-hidden /></span>
+            <span className="grid size-6 place-items-center rounded-full bg-sky-600/10 transition-transform group-hover:rotate-45"><ArrowUpRight className="size-3.5" aria-hidden /></span>
           </span>
         ) : (
           <span className="rounded-sm bg-mist px-3 py-1.5 text-xs font-semibold text-muted">{c.closed_reason ?? "Closed"}</span>
@@ -284,7 +284,7 @@ function MonthView({ classes, colour, month, canBack, canNext, onMove }: { class
           const list = on(iso)
           return (
             <div key={i} className={cn("min-h-20 border-b border-line/70 p-1 sm:min-h-28 sm:p-1.5", edge)}>
-              <span className={cn("grid size-6 place-items-center rounded-full text-xs font-semibold", iso === today ? "bg-sky-600 text-white" : list.length ? "text-ink" : "text-muted/70")}>{n}</span>
+              <span className={cn("grid size-6 place-items-center rounded-full text-xs font-semibold", iso === today ? "bg-sky-100 text-sky-800" : list.length ? "text-ink" : "text-muted/70")}>{n}</span>
               <div className="mt-1 space-y-1">
                 {list.slice(0, 3).map((c) => {
                   const startsHere = c.start_date === iso
@@ -318,7 +318,7 @@ function Empty({ course }: { course?: string }) {
       <CalendarDays className="mx-auto size-10 text-sky" aria-hidden />
       <p className="mt-4 text-lg font-bold text-ink">No {course ? `${course} ` : ""}classes scheduled yet</p>
       <p className="mx-auto mt-2 max-w-md">New dates are added regularly. Send us an enquiry and we&apos;ll let you know when the next class opens.</p>
-      <Link href="/contact-us/#enquiry" className="mt-6 inline-block rounded-md bg-sky-600 px-5 py-2.5 font-semibold text-white">Ask about dates</Link>
+      <Link href="/contact-us/#enquiry" className="mt-6 inline-block rounded-md px-5 py-2.5 font-semibold bg-sky-100 text-sky-800 hover:bg-sky-200">Ask about dates</Link>
     </div>
   )
 }

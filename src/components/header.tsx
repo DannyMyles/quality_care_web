@@ -81,7 +81,7 @@ export function Header() {
             href="/calendar/"
             className={cn(
               "inline-flex h-11 items-center px-5 text-[0.74rem] font-semibold uppercase tracking-[0.18em] transition-colors duration-300",
-              light ? "bg-white text-ink hover:bg-sky-soft" : "bg-sky-600 text-white hover:bg-indigo",
+              light ? "bg-white text-ink hover:bg-sky-soft" : "bg-sky-100 text-sky-800 hover:bg-sky-200",
             )}
           >
             Book a class
@@ -130,7 +130,7 @@ export function Header() {
               ))}
             </nav>
             <div className="mt-auto space-y-3 pt-10">
-              <Link href="/calendar/" className="flex min-h-13 items-center justify-center bg-sky-600 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-white">
+              <Link href="/calendar/" className="flex min-h-13 items-center justify-center bg-sky-100 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-sky-800">
                 Book a class
               </Link>
               <a href={site.phones[0].href} className="flex min-h-13 items-center justify-center gap-2.5 border border-ink/25 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-ink">

@@ -125,9 +125,9 @@ export function EnrolForm({ classId, placesLeft }: { classId: string; placesLeft
             role="radio"
             aria-checked={kind === value}
             onClick={() => { setKind(value); setErrors({}) }}
-            className={cn("flex items-start gap-3 rounded-sm border-2 p-4 text-left transition-colors", kind === value ? "border-indigo bg-lilac" : "border-line hover:border-indigo/40")}
+            className={cn("flex items-start gap-3 rounded-sm border-2 p-4 text-left transition-colors", kind === value ? "border-sky-600/50 bg-sky-100/50" : "border-line hover:border-sky-600/40")}
           >
-            <span className={cn("grid size-10 shrink-0 place-items-center rounded-sm", kind === value ? "bg-indigo text-white" : "bg-mist text-ink")}><Icon className="size-5" aria-hidden /></span>
+            <span className={cn("grid size-10 shrink-0 place-items-center rounded-sm", kind === value ? "bg-sky-100 text-sky-800" : "bg-mist text-ink")}><Icon className="size-5" aria-hidden /></span>
             <span>
               <span className="block font-bold text-ink">{label}</span>
               <span className="block text-sm text-muted">{note}</span>
@@ -232,7 +232,7 @@ export function EnrolForm({ classId, placesLeft }: { classId: string; placesLeft
         )}
       </AnimatePresence>
 
-      <button type="submit" disabled={status === "sending"} className="mt-8 flex min-h-14 w-full items-center justify-center gap-3 bg-sky-600 text-[0.82rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-indigo disabled:cursor-wait disabled:opacity-80">
+      <button type="submit" disabled={status === "sending"} className="mt-8 flex min-h-14 w-full items-center justify-center gap-3 bg-sky-100 text-[0.82rem] font-semibold uppercase tracking-[0.16em] text-sky-800 transition-colors hover:bg-sky-200 disabled:cursor-wait disabled:opacity-80">
         {status === "sending" && <Loader2 className="size-5 animate-spin" aria-hidden />}
         {status === "sending" ? "Sending…" : `Request ${count} place${count === 1 ? "" : "s"}`}
       </button>
@@ -243,7 +243,7 @@ export function EnrolForm({ classId, placesLeft }: { classId: string; placesLeft
 function Step({ n, done, children }: { n: number; done?: boolean; children: React.ReactNode }) {
   return (
     <p className="flex gap-3">
-      <span className={cn("grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold", done ? "bg-sky-600 text-white" : "bg-white text-indigo")}>{n}</span>
+      <span className={cn("grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold", done ? "bg-sky-100 text-sky-800" : "bg-white text-indigo")}>{n}</span>
       <span>{children}</span>
     </p>
   )

@@ -164,7 +164,7 @@ export function ContactForm() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap bg-sky-600 px-7 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-indigo disabled:cursor-wait disabled:opacity-80"
+                className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap bg-sky-100 px-7 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-sky-800 transition-colors hover:bg-sky-200 disabled:cursor-wait disabled:opacity-80"
               >
                 {status === "sending" ? "Sending…" : "Send enquiry"}
                 {status === "sending" ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Send className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />}

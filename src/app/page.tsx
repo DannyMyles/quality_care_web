@@ -124,8 +124,9 @@ export default async function HomePage() {
             })}
             <Reveal as="li" delay={0.2}>
               <Link href="/services/#business" className="group block">
-                <div className="relative isolate aspect-[4/5] overflow-hidden rounded-lg bg-sky-600">
-                  <Image src="/images/training-workplace-session.jpg" alt="A workplace training session" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" className="object-cover opacity-45 mix-blend-luminosity transition-transform duration-[1.4s] ease-[var(--ease-luxe)] group-hover:scale-105" />
+                <div className="relative isolate aspect-[4/5] overflow-hidden rounded-lg bg-line">
+                  <Image src="/images/training-workplace-session.jpg" alt="A workplace training session" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" className="-z-10 object-cover transition-transform duration-[1.4s] ease-[var(--ease-luxe)] group-hover:scale-105" />
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                   <p className="absolute inset-x-6 bottom-6 font-serif text-2xl leading-tight text-white">ISO, audits, safety &amp; compliance</p>
                 </div>
                 <h3 className="mt-6 flex items-center justify-between gap-4 text-[1.3rem]">

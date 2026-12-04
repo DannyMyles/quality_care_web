@@ -60,7 +60,7 @@ export default async function EnrolPage({ params }: Params) {
             <div className="py-10 text-center">
               <p className="text-2xl font-bold text-ink">{c.closed_reason}</p>
               <p className="mt-3">Please choose another date from the calendar.</p>
-              <Link href={`/calendar/?course=${c.course}`} className="mt-6 inline-block rounded-sm bg-indigo px-6 py-3 font-semibold text-white">See other {c.course} dates</Link>
+              <Link href={`/calendar/?course=${c.course}`} className="mt-6 inline-block rounded-md px-6 py-3 font-semibold bg-sky-100 text-sky-800 hover:bg-sky-200">See other {c.course} dates</Link>
             </div>
           )}
         </div>

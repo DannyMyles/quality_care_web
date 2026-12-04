@@ -5,10 +5,10 @@ import { cn } from "./cn"
 type Variant = "primary" | "light" | "outline" | "outline-light" | "sky" | "text"
 
 const styles: Record<Variant, string> = {
-  primary: "bg-sky-600 text-white hover:bg-indigo",
-  sky: "bg-sky-600 text-white hover:bg-[#00688f]",
+  primary: "bg-sky-100 text-sky-800 hover:bg-sky-200",
+  sky: "bg-sky-100 text-sky-800 hover:bg-sky-200",
   light: "bg-white text-ink hover:bg-paper",
-  outline: "border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-white",
+  outline: "border border-ink/25 text-ink hover:border-sky-800/40 hover:bg-sky-100 hover:text-sky-800",
   "outline-light": "border border-white/50 text-white hover:border-white hover:bg-white hover:text-ink",
   text: "px-0! min-h-0! text-ink underline decoration-sky/60 underline-offset-[6px] hover:decoration-ink",
 }

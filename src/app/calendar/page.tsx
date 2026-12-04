@@ -35,7 +35,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
           <div className="border-y border-line py-16 text-center">
             <p className="font-serif text-2xl text-ink">Class dates can&apos;t be shown right now.</p>
             <p className="mt-3 text-muted">Please call us and we&apos;ll tell you the next dates for your course.</p>
-            <a href={site.phones[0].href} className="mt-8 inline-flex min-h-12 items-center gap-2 bg-sky-600 px-7 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-white">
+            <a href={site.phones[0].href} className="mt-8 inline-flex min-h-12 items-center gap-2 bg-sky-100 px-7 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-sky-800 hover:bg-sky-200">
               <Phone className="size-4" aria-hidden /> {site.phones[0].display}
             </a>
           </div>

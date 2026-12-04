@@ -17,6 +17,9 @@
   --color-sky: #00a3e0; /* the accent: lines, numbers, large text on dark */
   --color-sky-600: #00729e; /* sky for small text on light; 4.7:1 or better on every light surface */
   --color-sky-soft: #8fd3f0; /* sky on dark bands */
+  --color-sky-100: #dcf2fb; /* light buttons and highlights */
+  --color-sky-200: #c4e9f8; /* their hover */
+  --color-sky-800: #005b80; /* text on sky-100/200: 6:1 or better */
   --color-mist: #f7f8fb; /* page background */
   --color-paper: #eef1f7; /* alternate sections */
   --color-ice: #e6f5fc;
