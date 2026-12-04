@@ -5,14 +5,16 @@ type Props = {
   title: string
   intro: React.ReactNode
   updated?: string
+  /** Banner photograph. */
+  image?: string
   sections: { id: string; title: string; body: React.ReactNode }[]
 }
 
 /** Long-form text page: header, sticky contents list, readable column. */
-export function LegalPage({ eyebrow, title, intro, updated, sections }: Props) {
+export function LegalPage({ eyebrow, title, intro, updated, image, sections }: Props) {
   return (
     <>
-      <PageHero eyebrow={eyebrow} title={title} crumbs={[{ label: "Home", href: "/" }, { label: title }]} />
+      <PageHero eyebrow={eyebrow} title={title} image={image} crumbs={[{ label: "Home", href: "/" }, { label: title }]} />
 
       <section className="container-page py-20 sm:py-24">
         <div className="grid gap-12 lg:grid-cols-12">

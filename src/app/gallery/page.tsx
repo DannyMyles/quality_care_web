@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
-import { GalleryGrid } from "@/components/gallery-grid"
+import { GalleryBrowser } from "@/components/gallery-browser"
 import { CtaBand } from "@/components/cta-band"
 import { PageHero } from "@/components/page-hero"
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Photos from Quality Care training: CPR practice, airway management, defibrillation, classroom sessions and our course participants.",
+  description: "Photos from Quality Care classes: BLS and ACLS, PALS, PHTLS, POCUS and First Aid, with CPR practice, airway management, trauma care and ultrasound scanning.",
   alternates: { canonical: "/gallery/" },
 }
 
@@ -20,7 +20,7 @@ export default function GalleryPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Gallery" }]}
       />
       <section className="container-page py-20 sm:py-24">
-        <GalleryGrid />
+        <GalleryBrowser />
       </section>
       <CtaBand title="Join our next class." />
     </>

@@ -191,6 +191,8 @@ export const services: Service[] = [
     group: "providers",
     icon: "scan",
     summary: "Point of care ultrasound training for health care providers.",
+    image: "/images/courses/pocus/03.jpg",
+    imageAlt: "Trainees practising an ultrasound scan on a volunteer",
   },
   {
     slug: "icu-course",
@@ -209,6 +211,8 @@ export const services: Service[] = [
     group: "providers",
     icon: "ambulance",
     summary: "Prehospital trauma life support training for health care providers.",
+    image: "/images/courses/phtls/01.jpg",
+    imageAlt: "Trainees securing a casualty on a spine board",
   },
   {
     slug: "audits-and-assessments",

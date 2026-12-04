@@ -13,6 +13,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       eyebrow="Legal"
+      image="/images/courses/bls-acls/02.jpg"
       title="Terms of Use"
       updated="29 November 2026"
       intro={<p>These terms apply when you use the {site.name} website. By using the site you agree to them. If you do not agree, please do not use the site.</p>}

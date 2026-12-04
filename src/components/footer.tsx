@@ -53,6 +53,7 @@ export function Footer() {
             <li><Link href="/privacy-policy/" className="hover:text-ink">Privacy</Link></li>
             <li><Link href="/terms-of-use/" className="hover:text-ink">Terms</Link></li>
             <li><Link href="/cookie-policy/" className="hover:text-ink">Cookies</Link></li>
+            <li><Link href="/sitemap/" className="hover:text-ink">Sitemap</Link></li>
             <li><CookieSettingsLink className="hover:text-ink" /></li>
           </ul>
         </div>

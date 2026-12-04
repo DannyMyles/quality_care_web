@@ -6,6 +6,8 @@ import { ButtonLink } from "@/components/button"
 import { Reveal } from "@/components/reveal"
 import { CtaBand } from "@/components/cta-band"
 import { SectionHeading } from "@/components/section-heading"
+import { GalleryGrid } from "@/components/gallery-grid"
+import { albumFor } from "@/content/course-photos"
 import { ClassList } from "@/components/class-list"
 import { getClasses, getCourses } from "@/lib/qc"
 import { dateRange, kes } from "@/lib/dates"
@@ -67,6 +69,7 @@ export default async function ServicePage({ params }: Params) {
       : {}),
   }
 
+  const album = albumFor(s.slug)
   const label = s.short && s.short.length <= 5 ? s.short : s.title
   return (
     <>
@@ -137,6 +140,24 @@ export default async function ServicePage({ params }: Params) {
           </Reveal>
         </div>
       </section>
+
+      {album && (
+        <section className="pb-20 sm:pb-24" aria-labelledby="photos-title">
+          <div className="container-page">
+            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+              <Reveal>
+                <SectionHeading eyebrow="Gallery" title={<span id="photos-title">Inside our {album.label} classes</span>} />
+              </Reveal>
+              <Reveal>
+                <ButtonLink href="/gallery/" variant="outline" className="shrink-0">All photos</ButtonLink>
+              </Reveal>
+            </div>
+            <div className="mt-12">
+              <GalleryGrid photos={album.photos.slice(0, 6)} />
+            </div>
+          </div>
+        </section>
+      )}
 
       {upcoming.length > 0 && (
         <section className="pb-20 sm:pb-24" aria-labelledby="upcoming-title">

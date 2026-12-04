@@ -14,7 +14,7 @@ export const site = {
     "Quality Care is a group of passionate health care providers who train Emergency Care short courses: First Aid, Fire and Safety, Basic Life Support (BLS), Advanced Cardiac Life Support (ACLS) and more.",
   purpose: "We exist out of a passion to safeguard lives.",
   postal: "P.O. Box 28369 – 00200, Nairobi",
-  emails: ["info@quality-care.co.ke", "qualitycarekenya@gmail.com"],
+  emails: ["training@quality-care.co.ke", "qualitycarekenya@gmail.com"],
   phones: [
     { display: "+254 715 226 997", href: "tel:+254715226997" },
     { display: "+254 726 284 034", href: "tel:+254726284034" },
@@ -72,7 +72,7 @@ export function yearsOfExperience(now = new Date()) {
 /** Counters shown on the homepage. Call it per request: the years figure changes with the date. */
 export const stats = () => [
   { value: yearsOfExperience(), suffix: "+", label: "Years of experience" },
-  { value: 500, suffix: "+", label: "Individuals trained" },
+  { value: 10000, suffix: "+", label: "Individuals trained" },
   { value: 1000, suffix: "+", label: "Lives saved" },
 ]
 
@@ -123,14 +123,27 @@ export const dispositions = [
 
 export const team = [
   { name: "Mandela Desmond Orwa", role: "Lead Instructor", image: "/images/team/mandela-desmond-orwa.jpg" },
+  { name: "Eric Menya", role: "Lead Instructor", image: "/images/team/eric-menya.jpg" },
   { name: "Dr. Lizz Esther Kinyua", role: "Instructor", image: "/images/team/lizz-esther-kinyua.jpg" },
-  { name: "Edgar Oroko", role: "Administrator", image: "/images/team/edgar-oroko.jpg" },
   { name: "Dr. Jeremy Muriithi", role: "Instructor", image: "/images/team/jeremy-muriithi.jpg" },
+  { name: "Edna Nyawira", role: "Instructor", image: "/images/team/edna-nyawira.jpg" },
+  { name: "Edgar Oroko", role: "Administrator", image: "/images/team/edgar-oroko.jpg" },
 ]
 
+/** Organisations Quality Care has trained or worked with (logos supplied by Quality Care). */
 export const clients = [
+  { name: "Aga Khan University Hospital", logo: "/images/clients/aga-khan-university-hospital.svg" },
+  { name: "The Nairobi Women's Hospital College", logo: "/images/clients/nairobi-womens-hospital-college.png" },
+  { name: "National Nurses Association of Kenya", logo: "/images/clients/national-nurses-association-of-kenya.png" },
+  { name: "Nairobi City County", logo: "/images/clients/nairobi-city-county.png" },
+  { name: "County Government of Machakos", logo: "/images/clients/machakos-county.png" },
+  { name: "Murang'a County Government", logo: "/images/clients/muranga-county.png" },
+  { name: "Equity Afya", logo: "/images/clients/equity-afya.png" },
+  { name: "Halcyon Health Care Centre", logo: "/images/clients/halcyon-health-care-centre.png" },
+  { name: "RFH Healthcare", logo: "/images/clients/rfh-healthcare.svg" },
+  { name: "AHN", logo: "/images/clients/ahn.png" },
   { name: "Stable Health Foundation (SHF)", logo: "/images/clients/stable-health-foundation.jpg" },
-  { name: "Equity Afya", logo: "/images/clients/equity-afya.jpg" },
+  { name: "LifePlus Health and Safety Partners", logo: "/images/clients/lifeplus.png" },
 ]
 
 export const certification = {

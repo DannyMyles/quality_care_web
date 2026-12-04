@@ -4,14 +4,14 @@ import Image from "next/image"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react"
-import { photos } from "@/content/gallery"
+import type { Photo } from "@/content/course-photos"
 
-export function GalleryGrid() {
+export function GalleryGrid({ photos }: { photos: Photo[] }) {
   const [open, setOpen] = useState<number | null>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const lastTrigger = useRef<HTMLButtonElement | null>(null)
 
-  const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + photos.length) % photos.length)), [])
+  const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + photos.length) % photos.length)), [photos.length])
   const close = useCallback(() => {
     setOpen(null)
     lastTrigger.current?.focus()

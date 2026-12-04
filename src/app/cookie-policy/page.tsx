@@ -13,6 +13,7 @@ export default function CookiePolicyPage() {
   return (
     <LegalPage
       eyebrow="Legal"
+      image="/images/courses/first-aid/01.jpg"
       title="Cookie Policy"
       updated="29 November 2026"
       intro={

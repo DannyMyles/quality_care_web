@@ -15,6 +15,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       eyebrow="Legal"
+      image="/images/courses/pals/01.jpg"
       title="Privacy Policy"
       updated="29 November 2026"
       intro={

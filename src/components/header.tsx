@@ -10,7 +10,7 @@ import { cn } from "./cn"
 import { nav, site } from "@/content/site"
 
 /** Pages that open on a dark photograph band, so the header can start transparent with light text. */
-const HERO_PAGES = [/^\/$/, /^\/about-us\/$/, /^\/services\//, /^\/contact-us\/$/, /^\/calendar\/$/, /^\/faq\/$/, /^\/gallery\/$/, /^\/(privacy-policy|terms-of-use|cookie-policy)\/$/]
+const HERO_PAGES = [/^\/$/, /^\/about-us\/$/, /^\/services\//, /^\/contact-us\/$/, /^\/calendar\/$/, /^\/faq\/$/, /^\/gallery\/$/, /^\/(privacy-policy|terms-of-use|cookie-policy|sitemap)\/$/]
 
 export function Header() {
   const pathname = usePathname()

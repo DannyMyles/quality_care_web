@@ -28,7 +28,7 @@ NEXT_PUBLIC_SITE_URL=https://quality-care.co.ke
 ## 3. The Quality Care system must accept messages
 
 Enquiries and enrolments reach the team through the Quality Care site's contact inbox. In Desk, open
-**Contact Us Settings**: untick **Disabled** and set **Forward To Email** (for example info@quality-care.co.ke).
+**Contact Us Settings**: untick **Disabled** and set **Forward To Email** (for example training@quality-care.co.ke).
 Deploying the `quality_care` app does this automatically on sites where it was never set up.
 If it is off, the website tells visitors it can't send and logs the reason; nothing is lost silently.
 
