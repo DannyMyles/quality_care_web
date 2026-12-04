@@ -122,12 +122,12 @@ export const dispositions = [
 ]
 
 export const team = [
-  { name: "Mandela Desmond Orwa", role: "Lead Instructor", image: "/images/team/mandela-desmond-orwa.jpg" },
+  { name: "Mandela Desmond Orwa", role: "Training Centre Coordinator", image: "/images/team/mandela-desmond-orwa.jpg" },
+  { name: "Edgar Oroko", role: "Training Centre Admin", image: "/images/team/edgar-oroko.jpg" },
   { name: "Eric Menya", role: "Lead Instructor", image: "/images/team/eric-menya.jpg" },
   { name: "Dr. Lizz Esther Kinyua", role: "Instructor", image: "/images/team/lizz-esther-kinyua.jpg" },
   { name: "Dr. Jeremy Muriithi", role: "Instructor", image: "/images/team/jeremy-muriithi.jpg" },
   { name: "Edna Nyawira", role: "Instructor", image: "/images/team/edna-nyawira.jpg" },
-  { name: "Edgar Oroko", role: "Administrator", image: "/images/team/edgar-oroko.jpg" },
 ]
 
 /** Organisations Quality Care has trained or worked with (logos supplied by Quality Care). */
@@ -141,7 +141,7 @@ export const clients = [
   { name: "Equity Afya", logo: "/images/clients/equity-afya.png" },
   { name: "Halcyon Health Care Centre", logo: "/images/clients/halcyon-health-care-centre.png" },
   { name: "RFH Healthcare", logo: "/images/clients/rfh-healthcare.svg" },
-  { name: "AHN", logo: "/images/clients/ahn.png" },
+  { name: "Africa Healthcare Network (AHN)", logo: "/images/clients/ahn.png" },
   { name: "Stable Health Foundation (SHF)", logo: "/images/clients/stable-health-foundation.jpg" },
   { name: "LifePlus Health and Safety Partners", logo: "/images/clients/lifeplus.png" },
 ]
@@ -152,6 +152,12 @@ export const certification = {
   badge: "/images/brand/aha-aligned-training-site.jpg",
   badgeAlt: "Aligned American Heart Association Training Site badge",
 }
+
+/** American Heart Association marks shown beside the homepage figures (supplied by Quality Care). */
+export const ahaLogos = [
+  { src: "/images/brand/aha-authorized-training-center.png", alt: "American Heart Association Authorized Training Center", w: 300, h: 300, pad: false },
+  { src: "/images/brand/aha-100-years-bold-hearts.png", alt: "American Heart Association: 100 Years, Bold Hearts", w: 317, h: 300, pad: true },
+]
 
 export type NavItem = { label: string; href: string; children?: { label: string; href: string; note?: string }[] }
 

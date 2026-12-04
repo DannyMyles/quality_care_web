@@ -17,10 +17,18 @@ import { kes } from "@/lib/dates"
 export const revalidate = 3600
 
 const slides: Slide[] = [
+  { image: "/images/courses/bls-acls/01.jpg", alt: "A trainee giving chest compressions on an adult CPR manikin", caption: "Basic Life Support" },
+  { image: "/images/courses/pals/01.jpg", alt: "Trainees practising on infant manikins in a PALS class", caption: "Paediatric Advanced Life Support" },
+  { image: "/images/courses/phtls/01.jpg", alt: "Trainees securing a casualty on a spine board", caption: "Prehospital Trauma Life Support" },
+  { image: "/images/courses/pocus/03.jpg", alt: "Trainees practising an ultrasound scan on a volunteer", caption: "Point of Care Ultrasound" },
+  { image: "/images/courses/first-aid/01.jpg", alt: "Participants practising arm slings in a First Aid class", caption: "First Aid" },
+  { image: "/images/courses/bls-acls/02.jpg", alt: "Trainees practising choking relief with training vests", caption: "BLS & ACLS" },
   { image: "/images/training-hands-on-equipment.jpg", alt: "Trainees working hands-on with resuscitation equipment and manikins", caption: "Hands-on emergency care" },
-  { image: "/images/training-cpr-practice.jpg", alt: "Participants practising chest compressions on CPR manikins", caption: "Basic Life Support" },
+  { image: "/images/courses/pals/03.jpg", alt: "Participants working on infant manikins together", caption: "Paediatric skills" },
+  { image: "/images/courses/phtls/02.jpg", alt: "Trainees practising helmet removal on a casualty", caption: "Trauma care" },
+  { image: "/images/courses/first-aid/03.jpg", alt: "Trainees practising casualty care on the floor", caption: "Casualty care" },
+  { image: "/images/courses/pocus/05.jpg", alt: "An instructor guiding an ultrasound scan", caption: "Ultrasound skills" },
   { image: "/images/cohort-clinicians.jpg", alt: "Clinicians in white coats after a Quality Care course", caption: "Health care providers" },
-  { image: "/images/training-classroom-lecture.jpg", alt: "An instructor teaching a classroom session", caption: "Theory and practice" },
 ]
 
 /** Five clinical courses, and one door for organisations. */

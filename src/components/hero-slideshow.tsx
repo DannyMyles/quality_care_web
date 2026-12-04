@@ -36,10 +36,14 @@ export function HeroSlideshow({ slides }: { slides: Slide[] }) {
           <Image src={current.image} alt={current.alt} fill priority={index === 0} sizes="100vw" className="animate-kenburns object-cover object-[50%_35%]" />
         </motion.div>
       </AnimatePresence>
+      {/* Fetch the next photo early, so the crossfade never shows an empty frame. */}
+      {slides.length > 1 && <Image src={slides[(index + 1) % slides.length].image} alt="" fill sizes="100vw" className="pointer-events-none -z-10 object-cover opacity-0" aria-hidden />}
 
       {/* Legibility: darker at the bottom-left where the headline sits. */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/10" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/15 to-transparent" />
+      {/* Phones crop the photo tall, so the headline covers more of it: a little more shade there. */}
+      <div className="absolute inset-0 bg-black/20 sm:hidden" />
 
       <div className="absolute bottom-8 right-24 z-10 hidden items-center gap-5 md:flex">
         <p className="text-right text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-white/70" aria-live="polite">
@@ -53,7 +57,7 @@ export function HeroSlideshow({ slides }: { slides: Slide[] }) {
               onClick={() => setIndex(i)}
               aria-label={`Show photo ${i + 1}: ${s.caption}`}
               aria-current={i === index}
-              className="group grid h-8 w-9 place-items-center"
+              className="group grid h-8 w-6 place-items-center"
             >
               <span className={cn("h-px w-full transition-colors duration-500", i === index ? "bg-white" : "bg-white/35 group-hover:bg-white/70")} />
             </button>

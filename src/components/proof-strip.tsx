@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { Reveal } from "./reveal"
 import { StatCounter } from "./stat-counter"
-import { certification, clients, stats } from "@/content/site"
+import { ahaLogos, clients, stats } from "@/content/site"
 
 /** One quiet band of proof: the numbers and the AHA credential, then the organisations we've worked with. */
 export function ProofStrip() {
@@ -16,7 +16,13 @@ export function ProofStrip() {
             </div>
           ))}
         </dl>
-        <Image src={certification.badge} alt={certification.badgeAlt} title="Internationally certified by the American Heart Association" width={512} height={512} className="size-20 shrink-0 rounded-full" />
+        <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-4" aria-label="American Heart Association">
+          {ahaLogos.map((l) => (
+            <li key={l.src} className="grid size-24 place-items-center overflow-hidden rounded-full bg-white shadow-soft ring-1 ring-line">
+              <Image src={l.src} alt={l.alt} title={l.alt} width={l.w} height={l.h} className={l.pad ? "h-auto w-[68%]" : "size-full object-cover"} />
+            </li>
+          ))}
+        </ul>
       </Reveal>
 
       <Reveal className="container-page mt-10 border-t border-line pt-10">
