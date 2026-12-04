@@ -9,7 +9,7 @@
 
 // Code -> [name, fee in KES, CPD points]
 export const COURSES: Record<string, [string, number, number]> = {
-  BLS: ["Basic Life Support", 25000, 20],
+  BLS: ["Basic Life Support", 6500, 20],
   ACLS: ["Advanced Cardiovascular Life Support", 25000, 20],
   PALS: ["Paediatric Advanced Life Support", 25000, 20],
   POCUS: ["Point of Care Ultrasound", 45000, 50],

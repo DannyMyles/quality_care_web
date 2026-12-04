@@ -33,9 +33,9 @@ const slides: Slide[] = [
 
 /** Five clinical courses, and one door for organisations. */
 const featured = [
-  { slug: "basic-life-support", image: "/images/training-cpr-practice.jpg" },
+  { slug: "basic-life-support", image: "/images/courses/bls-acls/03.jpg", alt: "Participants practising CPR on manikins on the floor" },
   { slug: "advanced-cardiac-life-support", image: "/images/training-airway-management.jpg" },
-  { slug: "pediatric-advanced-life-support", image: "/images/training-paediatric.jpg" },
+  { slug: "pediatric-advanced-life-support", image: "/images/courses/pals/02.jpg", alt: "Trainees practising infant resuscitation" },
   { slug: "first-aid", image: "/images/training-aed-manikin.jpg" },
   { slug: "emergency-care-training", image: "/images/training-defibrillation.jpg" },
 ]
@@ -111,14 +111,14 @@ export default async function HomePage() {
           </div>
 
           <ul className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map(({ slug, image }, i) => {
+            {featured.map(({ slug, image, alt }: { slug: string; image: string; alt?: string }, i) => {
               const s = getService(slug)!
               const live = s.code ? courses?.find((c) => c.code === s.code) : undefined
               return (
                 <Reveal as="li" key={slug} delay={(i % 3) * 0.1}>
                   <Link href={`/services/${slug}/`} className="group block">
                     <div className="relative isolate aspect-[4/5] overflow-hidden rounded-lg bg-line">
-                      <Image src={image} alt={s.imageAlt ?? ""} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-luxe)] group-hover:scale-105" />
+                      <Image src={image} alt={alt ?? s.imageAlt ?? ""} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-luxe)] group-hover:scale-105" />
                       {s.short && s.short.length <= 5 && <span className="absolute left-4 top-4 bg-mist/90 px-3 py-1 text-xs font-semibold tracking-[0.16em] text-ink">{s.short}</span>}
                     </div>
                     <h3 className="mt-6 flex items-center justify-between gap-4 text-[1.3rem]">
@@ -175,7 +175,9 @@ export default async function HomePage() {
               <SectionHeading eyebrow="What we stand for" title={<>Quality, affordability, consistency</>} />
             </Reveal>
             <Reveal delay={0.1} className="mt-10 flex items-center gap-4">
-              <Image src={certification.badge} alt={certification.badgeAlt} width={512} height={512} className="size-16 rounded-full bg-white" />
+              <span className="grid size-20 shrink-0 place-items-center rounded-full bg-white shadow-soft ring-1 ring-line">
+                <Image src="/images/brand/aha-100-years-bold-hearts.png" alt="American Heart Association: 100 Years, Bold Hearts" width={317} height={300} className="h-auto w-[68%]" />
+              </span>
               <p className="max-w-xs text-sm text-muted">{certification.heading} <span className="text-ink">{certification.body}</span></p>
             </Reveal>
           </div>
